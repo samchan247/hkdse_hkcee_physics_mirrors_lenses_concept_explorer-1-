@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HKDSE / HKCEE Physics: Mirrors &amp; Lenses Concept Explorer &amp; What-If Simulator</title>
+<style>
+  :root {
+    --primary: #1e293b;
+    --secondary: #334155;
+    --accent: #0284c7;
+    --accent-light: #e0f2fe;
+    --kw-red: #dc2626;
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --border: #cbd5e1;
+    --success: #16a34a;
+  }
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang HK", "Microsoft JhengHei", Helvetica, Arial, sans-serif; }
+  body { margin: 0; padding: 0; background: var(--bg); color: var(--primary); line-height: 1.65; }
+  header {
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    color: white;
+    padding: 2rem 1.5rem 1.75rem 1.5rem;
+    text-align: center;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+  }
+  header h1 { margin: 0 0 0.5rem 0; font-size: 1.85rem; }
+  header p { margin: 0; color: #cbd5e1; font-size: 1rem; }
+  .lang-toggle-wrap {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: center;
+  }
+  .lang-btn {
+    background: #f59e0b;
+    color: #0f172a;
+    border: 2px solid #fde68a;
+    padding: 0.5rem 1.35rem;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    transition: transform 0.15s, background 0.2s;
+  }
+  .lang-btn:hover { background: #fbbf24; transform: scale(1.03); }
+  .kw { color: var(--kw-red); font-weight: 700; }
+  .container { max-width: 1150px; margin: 0 auto; padding: 1.5rem; }
+  .nav-tabs {
+    display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem;
+    background: #e2e8f0; padding: 0.5rem; border-radius: 10px;
+  }
+  .tab-btn {
+    flex: 1 1 180px; padding: 0.75rem 1rem; border: none; border-radius: 8px;
+    background: transparent; color: var(--secondary); font-weight: 600;
+    cursor: pointer; transition: all 0.2s; font-size: 0.92rem;
+  }
+  .tab-btn:hover { background: rgba(255,255,255,0.6); }
+  .tab-btn.active { background: var(--card-bg); color: var(--accent); box-shadow: 0 2px 4px rgba(0,0,0,0.08); }
+  .topic-panel { display: none; }
+  .topic-panel.active { display: block; }
+  .grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 1.5rem; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px;
+    padding: 1.5rem; box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+  }
+  .card h2 { margin-top: 0; font-size: 1.25rem; color: #0f172a; border-bottom: 2px solid var(--accent-light); padding-bottom: 0.5rem; }
+  .formula-box {
+    background: #f1f5f9; border-left: 4px solid var(--accent); padding: 0.75rem 1rem;
+    border-radius: 6px; font-family: "Courier New", Courier, monospace; font-weight: 700;
+    margin: 0.8rem 0; font-size: 0.95rem;
+  }
+  ul.concept-list { padding-left: 1.2rem; }
+  ul.concept-list li { margin-bottom: 0.65rem; }
+  .past-ref {
+    display: inline-block; background: #fef2f2; border: 1px solid #fecaca;
+    color: #991b1b; font-size: 0.78rem; padding: 0.1rem 0.45rem; border-radius: 4px;
+    font-weight: 600; margin-left: 0.3rem;
+  }
+  .control-group { margin-bottom: 0.95rem; }
+  .control-group label { display: flex; justify-content: space-between; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.25rem; }
+  .control-group input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+  .control-group select {
+    width: 100%; padding: 0.5rem; border-radius: 6px; border: 1px solid var(--border);
+    font-size: 0.92rem; background: white;
+  }
+  .sim-output {
+    background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 8px;
+    padding: 0.9rem 1rem; margin-top: 0.9rem;
+  }
+  .sim-output .metric { font-size: 1.04rem; font-weight: 700; color: #0369a1; margin-bottom: 0.35rem; }
+  .whatif-box {
+    background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px;
+    padding: 0.9rem 1rem; margin-top: 0.9rem; font-size: 0.93rem;
+  }
+  .whatif-title { font-weight: 700; color: #b45309; margin-bottom: 0.3rem; display: block; }
+  .sec-whatif-panel {
+    margin-top: 1.5rem; background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.4rem 1.5rem; box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+  }
+  .sec-whatif-panel h3 {
+    margin-top: 0; font-size: 1.15rem; color: #0f172a;
+    border-bottom: 2px solid #fde68a; padding-bottom: 0.45rem;
+  }
+  .wi-item {
+    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;
+    padding: 0.95rem 1.1rem; margin-bottom: 0.85rem;
+  }
+  .wi-item:last-child { margin-bottom: 0; }
+  .wi-q { font-weight: 600; margin-bottom: 0.55rem; color: #0f172a; }
+  .wi-ans {
+    display: none; margin-top: 0.6rem; padding: 0.75rem 0.95rem;
+    background: #fffbeb; border-left: 4px solid var(--kw-red);
+    border-radius: 6px; font-size: 0.94rem;
+  }
+  .btn-mini {
+    background: #0284c7; color: #ffffff; border: none; padding: 0.38rem 0.85rem;
+    border-radius: 6px; font-weight: 600; font-size: 0.84rem; cursor: pointer;
+  }
+  .btn-mini:hover { background: #0369a1; }
+  canvas { width: 100%; max-height: 225px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; margin-top: 0.75rem; display: block; }
+  .concept-check-banner {
+    margin-top: 1.5rem; background: #ffffff; border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.25rem 1.5rem;
+  }
+  .quiz-row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-top: 0.5rem; }
+  .btn-action {
+    background: var(--accent); color: white; border: none; padding: 0.55rem 1rem;
+    border-radius: 6px; font-weight: 600; cursor: pointer;
+  }
+  .btn-action:hover { background: #0369a1; }
+  footer { text-align: center; padding: 1.5rem; color: #64748b; font-size: 0.85rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1 id="hdr_title">HKDSE / HKCEE Physics: Mirrors &amp; Lenses Concept Explorer</h1>
+  <p id="hdr_sub">Complete 2000–2026 Concept Check Summary &amp; Interactive <span style="color:#fca5a5;font-weight:700;">What-If</span> Ray-Tracing Lab</p>
+  <div class="lang-toggle-wrap">
+    <button type="button" class="lang-btn" id="lang_toggle_btn">Chi / Eng (切換至繁體中文)</button>
+  </div>
+</header>
+
+<div class="container">
+  <div class="nav-tabs">
+    <button type="button" class="tab-btn active" id="tab_btn_1" data-tab="t1">1. Plane Mirrors &amp; Reflection</button>
+    <button type="button" class="tab-btn" id="tab_btn_2" data-tab="t2">2. Concave &amp; Convex Mirrors</button>
+    <button type="button" class="tab-btn" id="tab_btn_3" data-tab="t3">3. Converging (Convex) Lenses</button>
+    <button type="button" class="tab-btn" id="tab_btn_4" data-tab="t4">4. Diverging Lenses &amp; Eye/Optics</button>
+    <button type="button" class="tab-btn" id="tab_btn_5" data-tab="t5">5. Lens Formula &amp; Exam Graphs</button>
+  </div>
+
+  <!-- TOPIC 1: PLANE MIRRORS & LAWS OF REFLECTION -->
+  <div id="t1" class="topic-panel active">
+    <div class="grid">
+      <div class="card" id="t1_concept_card"></div>
+      <div class="card">
+        <h2 id="t1_sim_title">Interactive What-If Lab: Plane Mirror, FOV &amp; Rotation</h2>
+        <div class="control-group">
+          <label id="t1_lbl_mode">Simulation Mode:</label>
+          <select id="t1_mode">
+            <option value="rot" id="t1_opt_rot">Mirror Rotation (&theta; &rarr; 2&theta;) &amp; Image Shift [DSE 2014, 2021]</option>
+            <option value="fov" id="t1_opt_fov">Full-Length Mirror Height &amp; Field of View [CEE 2004, DSE 2018]</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label><span id="t1_lbl_u">Object Distance from Mirror (u, m):</span> <span id="t1_u_val">1.5 m</span></label>
+          <input type="range" id="t1_u" min="0.5" max="3.0" step="0.1" value="1.5">
+        </div>
+        <div class="control-group">
+          <label><span id="t1_lbl_ang">Mirror Rotation Angle (&theta;, deg) / Mirror Height (m):</span> <span id="t1_ang_val">15&deg;</span></label>
+          <input type="range" id="t1_ang" min="0" max="40" step="1" value="15">
+        </div>
+        <div class="sim-output" id="t1_out"></div>
+        <canvas id="t1_canvas" width="460" height="210"></canvas>
+        <div class="whatif-box" id="t1_whatif"></div>
+      </div>
+    </div>
+    <div class="sec-whatif-panel" id="t1_more_whatif"></div>
+  </div>
+
+  <!-- TOPIC 2: CONCAVE & CONVEX MIRRORS -->
+  <div id="t2" class="topic-panel">
+    <div class="grid">
+      <div class="card" id="t2_concept_card"></div>
+      <div class="card">
+        <h2 id="t2_sim_title">Interactive What-If Lab: Spherical Mirror Ray Tracer</h2>
+        <div class="control-group">
+          <label id="t2_lbl_type">Spherical Mirror Type:</label>
+          <select id="t2_type">
+            <option value="concave" id="t2_opt_concave">Concave Mirror (Converging, f &gt; 0) [CEE 2003, DSE 2016]</option>
+            <option value="convex" id="t2_opt_convex">Convex Mirror (Diverging, f &lt; 0) [CEE 2007, DSE 2020]</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label><span id="t2_lbl_f">Focal Length Magnitude |f| (cm):</span> <span id="t2_f_val">10 cm</span></label>
+          <input type="range" id="t2_f" min="6" max="16" step="1" value="10">
+        </div>
+        <div class="control-group">
+          <label><span id="t2_lbl_u">Object Distance u (cm):</span> <span id="t2_u_val">25 cm</span></label>
+          <input type="range" id="t2_u" min="4" max="36" step="1" value="25">
+        </div>
+        <div class="sim-output" id="t2_out"></div>
+        <canvas id="t2_canvas" width="460" height="210"></canvas>
+        <div class="whatif-box" id="t2_whatif"></div>
+      </div>
+    </div>
+    <div class="sec-whatif-panel" id="t2_more_whatif"></div>
+  </div>
+
+  <!-- TOPIC 3: CONVERGING (CONVEX) LENSES -->
+  <div id="t3" class="topic-panel">
+    <div class="grid">
+      <div class="card" id="t3_concept_card"></div>
+      <div class="card">
+        <h2 id="t3_sim_title">Interactive What-If Lab: Converging Lens &amp; Half-Lens Trap</h2>
+        <div class="control-group">
+          <label><span id="t3_lbl_f">Focal Length f (cm):</span> <span id="t3_f_val">10 cm</span></label>
+          <input type="range" id="t3_f" min="6" max="15" step="1" value="10">
+        </div>
+        <div class="control-group">
+          <label><span id="t3_lbl_u">Object Distance u (cm):</span> <span id="t3_u_val">16 cm</span></label>
+          <input type="range" id="t3_u" min="4" max="35" step="1" value="16">
+        </div>
+        <div class="control-group">
+          <label id="t3_lbl_block">What-If Card Blocking Aperture:</label>
+          <select id="t3_block">
+            <option value="none" id="t3_opt_none">Full Lens Unblocked (100% Light Transmission)</option>
+            <option value="top" id="t3_opt_top">Top Half Covered by Opaque Card [CEE 2002, DSE 2015, 2023]</option>
+          </select>
+        </div>
+        <div class="sim-output" id="t3_out"></div>
+        <canvas id="t3_canvas" width="460" height="210"></canvas>
+        <div class="whatif-box" id="t3_whatif"></div>
+      </div>
+    </div>
+    <div class="sec-whatif-panel" id="t3_more_whatif"></div>
+  </div>
+
+  <!-- TOPIC 4: DIVERGING LENSES & OPTICAL INSTRUMENTS / EYE DEFECTS -->
+  <div id="t4" class="topic-panel">
+    <div class="grid">
+      <div class="card" id="t4_concept_card"></div>
+      <div class="card">
+        <h2 id="t4_sim_title">Interactive What-If Lab: Diverging Lens &amp; Eye Correction</h2>
+        <div class="control-group">
+          <label id="t4_lbl_mode">Optical System Mode:</label>
+          <select id="t4_mode">
+            <option value="div" id="t4_opt_div">Diverging (Concave) Lens Ray Diagram [DSE 2013, 2022]</option>
+            <option value="myopia" id="t4_opt_myopia">Short-Sightedness (Myopia) &amp; Diverging Correction [CEE 2005, DSE 2019]</option>
+            <option value="hyper" id="t4_opt_hyper">Long-Sightedness (Hypermetropia) &amp; Converging Correction [DSE 2017]</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label><span id="t4_lbl_f">Lens Focal Length Magnitude |f| (cm):</span> <span id="t4_f_val">12 cm</span></label>
+          <input type="range" id="t4_f" min="6" max="20" step="1" value="12">
+        </div>
+        <div class="control-group">
+          <label><span id="t4_lbl_u">Object Distance u (cm) / Eye Correction Strength (%):</span> <span id="t4_u_val">18 cm</span></label>
+          <input type="range" id="t4_u" min="0" max="100" step="5" value="50">
+        </div>
+        <div class="sim-output" id="t4_out"></div>
+        <canvas id="t4_canvas" width="460" height="210"></canvas>
+        <div class="whatif-box" id="t4_whatif"></div>
+      </div>
+    </div>
+    <div class="sec-whatif-panel" id="t4_more_whatif"></div>
+  </div>
+
+  <!-- TOPIC 5: LENS FORMULA, MAGNIFICATION & GRAPHICAL ANALYSIS -->
+  <div id="t5" class="topic-panel">
+    <div class="grid">
+      <div class="card" id="t5_concept_card"></div>
+      <div class="card">
+        <h2 id="t5_sim_title">Interactive What-If Lab: Lens Equation &amp; DSE Linear Graphs</h2>
+        <div class="control-group">
+          <label id="t5_lbl_graph">HKDSE / HKCEE Past-Paper Linear Graph:</label>
+          <select id="t5_graph">
+            <option value="inv" id="t5_opt_inv">1/v against 1/u (Intercepts = 1/f, Slope = &minus;1) [CEE 2004, DSE 2016]</option>
+            <option value="vm" id="t5_opt_vm">v against m (v = f&middot;m + f, Slope = f, y-int = f) [DSE 2018, 2024]</option>
+            <option value="um" id="t5_opt_um">u against 1/m (u = f&middot;(1/m) + f, Slope = f, y-int = f) [CEE 2009, DSE 2021]</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label><span id="t5_lbl_f">Focal Length f (cm):</span> <span id="t5_f_val">10.0 cm</span></label>
+          <input type="range" id="t5_f" min="5" max="20" step="1" value="10">
+        </div>
+        <div class="control-group">
+          <label><span id="t5_lbl_u">Object Distance u (cm):</span> <span id="t5_u_val">15.0 cm</span></label>
+          <input type="range" id="t5_u" min="6" max="40" step="1" value="15">
+        </div>
+        <div class="sim-output" id="t5_out"></div>
+        <canvas id="t5_canvas" width="460" height="205"></canvas>
+        <div class="whatif-box" id="t5_whatif"></div>
+      </div>
+    </div>
+    <div class="sec-whatif-panel" id="t5_more_whatif"></div>
+  </div>
+
+  <!-- QUICK CONCEPT CHECK SELF-TEST -->
+  <div class="concept-check-banner">
+    <h2 style="margin-top:0;" id="drill_title">Rapid What-If Concept Check Drill (2000–2026 Exam Traps)</h2>
+    <p id="drill_q" style="font-weight:600; font-size:1.02rem;"></p>
+    <div class="quiz-row">
+      <button type="button" class="btn-action" id="drill_btn_show">Show Key Concept Explanation</button>
+      <button type="button" class="btn-action" style="background:#475569;" id="drill_btn_next">Next What-If Question &rarr;</button>
+    </div>
+    <div id="drill_a" style="display:none; margin-top:0.85rem; padding:0.85rem; background:#f8fafc; border-left:4px solid var(--kw-red); border-radius:6px;"></div>
+  </div>
+</div>
+
+<footer id="footer_txt">
+  HKDSE &amp; HKCEE Physics Revision Lab &bull; Key exam marking terms are highlighted in <span class="kw">red and bold</span>.
+</footer>
+
+<script>
+(function() {
+  let lang = 'en';
+  let drillIdx = 0;
+
+  const i18n = {
+    en: {
+      hdr_title: 'HKDSE / HKCEE Physics: Mirrors &amp; Lenses Concept Explorer',
+      hdr_sub: 'Complete 2000–2026 Concept Check Summary &amp; Interactive <span style="color:#fca5a5;font-weight:700;">What-If</span> Ray-Tracing Lab',
+      lang_btn: 'Chi / Eng (切換至繁體中文)',
+      tabs: [
+        '1. Plane Mirrors &amp; Reflection',
+        '2. Concave &amp; Convex Mirrors',
+        '3. Converging (Convex) Lenses',
+        '4. Diverging Lenses &amp; Eye/Optics',
+        '5. Lens Formula &amp; Exam Graphs'
+      ],
+
+      t1_concept: '<h2>1. Concept Check: Plane Mirrors &amp; Reflection</h2>' +
+        '<div class="formula-box">i = r &nbsp;|&nbsp; v = u &nbsp;|&nbsp; H<sub>min</sub> = &frac12; H<sub>person</sub> &nbsp;|&nbsp; &Delta;&theta;<sub>reflected</sub> = 2&Delta;&theta;<sub>mirror</sub></div>' +
+        '<ul class="concept-list">' +
+        '<li><span class="kw">Laws of reflection:</span> The <span class="kw">incident ray</span>, <span class="kw">reflected ray</span>, and <span class="kw">normal</span> all lie in the <span class="kw">same plane</span>, and the <span class="kw">angle of incidence equals the angle of reflection (i = r)</span> (both measured from the <span class="kw">normal</span>, NOT the mirror surface) <span class="past-ref">CEE 2001; DSE 2013</span>.</li>' +
+        '<li><span class="kw">Nature of plane mirror image:</span> Always <span class="kw">virtual</span> (cannot be projected on a screen), <span class="kw">erect</span>, <span class="kw">same size</span> as the object, <span class="kw">laterally inverted</span>, and located at <span class="kw">image distance equal to object distance (v = u)</span> behind the mirror <span class="past-ref">CEE 2006; DSE 2016</span>.</li>' +
+        '<li><span class="kw">Minimum mirror length:</span> To see one\'s <span class="kw">full body</span> from head to toe, the minimum vertical mirror length is <span class="kw">half the person\'s height (H/2)</span>, which is <span class="kw">independent of the distance</span> from the mirror <span class="past-ref">CEE 2004; DSE 2018</span>.</li>' +
+        '<li><span class="kw">Mirror rotation &amp; motion:</span> Rotating a plane mirror by angle <span class="kw">&theta;</span> rotates the reflected ray by <span class="kw">2&theta;</span>. Moving the mirror away at speed <span class="kw">v</span> moves the image away at <span class="kw">2v</span> <span class="past-ref">DSE 2014, 2021</span>.</li>' +
+        '<li><span class="kw">Diffuse vs regular reflection:</span> Rough surfaces obey <span class="kw">i = r</span> at every microscopic point, scattering light in <span class="kw">different directions</span> (<span class="kw">diffuse reflection</span>) so no clear image is formed <span class="past-ref">DSE 2022</span>.</li>' +
+        '</ul>',
+      t1_sim_title: 'Interactive What-If Lab: Plane Mirror, FOV &amp; Rotation',
+      t1_lbl_mode: 'Simulation Mode:',
+      t1_opt_rot: 'Mirror Rotation (θ → 2θ) & Image Shift [DSE 2014, 2021]',
+      t1_opt_fov: 'Full-Length Mirror Height & Field of View [CEE 2004, DSE 2018]',
+      t1_lbl_u: 'Object / Person Distance from Mirror (u, m):',
+      t1_lbl_ang: 'Mirror Rotation Angle (θ) / Mirror Height:',
+
+      t2_concept: '<h2>2. Concept Check: Concave &amp; Convex Mirrors</h2>' +
+        '<div class="formula-box">f = R / 2 &nbsp;|&nbsp; 1/u + 1/v = 1/f &nbsp;|&nbsp; m = v/u &nbsp;(f &gt; 0 concave, f &lt; 0 convex)</div>' +
+        '<ul class="concept-list">' +
+        '<li><span class="kw">Concave mirror (converging, f &gt; 0):</span> Parallel rays near the <span class="kw">principal axis</span> (<span class="kw">paraxial rays</span>) converge at the <span class="kw">principal focus (F)</span> in front of the mirror. Image nature depends on <span class="kw">object distance u</span>: <span class="kw">real and inverted</span> for <span class="kw">u &gt; f</span>, at infinity for <span class="kw">u = f</span>, and <span class="kw">virtual, erect, and magnified</span> when <span class="kw">u &lt; f</span> <span class="past-ref">CEE 2003, 2010; DSE 2016</span>.</li>' +
+        '<li><span class="kw">Convex mirror (diverging, f &lt; 0):</span> Parallel rays diverge as if coming from a <span class="kw">virtual principal focus (F)</span> behind the mirror. For <span class="kw">all object positions</span>, it forms a <span class="kw">virtual, erect, and diminished</span> image behind the mirror <span class="past-ref">CEE 2007; DSE 2020, 2025</span>.</li>' +
+        '<li><span class="kw">Wide field of view:</span> A <span class="kw">convex mirror</span> provides a much <span class="kw">wider field of view</span> than a plane mirror of the same size, making it ideal for <span class="kw">car side-view mirrors</span> and <span class="kw">road/shop security mirrors</span> <span class="past-ref">CEE 2007; DSE 2020</span>.</li>' +
+        '<li><span class="kw">Concave mirror applications:</span> Used as <span class="kw">cosmetic/shaving mirrors</span> (<span class="kw">u &lt; f</span> gives an <span class="kw">erect, magnified virtual image</span>), <span class="kw">solar cookers</span> (parallel sunlight focuses at <span class="kw">F</span>), and <span class="kw">car headlights/torches</span> (bulb at <span class="kw">F</span> produces a <span class="kw">parallel beam</span>) <span class="past-ref">DSE 2016</span>.</li>' +
+        '<li><span class="kw">3 Construction Rules:</span> (1) Ray parallel to principal axis reflects through (or from) <span class="kw">F</span>; (2) Ray through (or towards) <span class="kw">F</span> reflects <span class="kw">parallel to principal axis</span>; (3) Ray through <span class="kw">centre of curvature (C)</span> reflects <span class="kw">back along the same path</span> <span class="past-ref">CEE 2005; DSE 2019</span>.</li>' +
+        '</ul>',
+      t2_sim_title: 'Interactive What-If Lab: Spherical Mirror Ray Tracer',
+      t2_lbl_type: 'Spherical Mirror Type:',
+      t2_opt_concave: 'Concave Mirror (Converging, f > 0) [CEE 2003, DSE 2016]',
+      t2_opt_convex: 'Convex Mirror (Diverging, f < 0) [CEE 2007, DSE 2020]',
+      t2_lbl_f: 'Focal Length Magnitude |f| (cm):',
+      t2_lbl_u: 'Object Distance u (cm):',
+
+      t3_concept: '<h2>3. Concept Check: Converging (Convex) Lenses</h2>' +
+        '<div class="formula-box">u &gt; 2f: Real, Inverted, Diminished &nbsp;|&nbsp; f &lt; u &lt; 2f: Real, Inverted, Magnified &nbsp;|&nbsp; u &lt; f: Virtual, Erect, Magnified</div>' +
+        '<ul class="concept-list">' +
+        '<li><span class="kw">Converging action:</span> A <span class="kw">convex (converging) lens</span> is thicker at the centre and bends parallel rays inward to meet at the <span class="kw">principal focus (F)</span> on the opposite side. A <span class="kw">thicker lens</span> (smaller radius of curvature) has a <span class="kw">shorter focal length (f)</span> <span class="past-ref">CEE 2001; DSE 2014</span>.</li>' +
+        '<li><span class="kw">Real vs virtual images:</span> Only <span class="kw">real images</span> (<span class="kw">u &gt; f</span>, always <span class="kw">inverted</span>) can be captured on a <span class="kw">translucent screen</span> because light rays actually converge there. <span class="kw">Virtual images</span> (<span class="kw">u &lt; f</span>, <span class="kw">erect and magnified</span>) cannot be projected on a screen <span class="past-ref">CEE 2008; DSE 2017</span>.</li>' +
+        '<li><span class="kw">Blocking half of the lens (Classic Exam Trap!):</span> Covering the upper or lower half of a lens with an <span class="kw">opaque card</span> does <span class="kw">NOT cut off half the image</span>! The <span class="kw">complete image</span> is still formed at the <span class="kw">same position and size</span>, because rays from <span class="kw">every point of the object</span> still pass through the <span class="kw">uncovered half</span>, but the image becomes <span class="kw">dimmer (less bright)</span> <span class="past-ref">CEE 2002; DSE 2015, 2023</span>.</li>' +
+        '<li><span class="kw">Minimum object-to-screen distance:</span> For a real image to be formed on a screen, the distance between object and screen must be <span class="kw">at least 4f (u + v &ge; 4f)</span>, occurring when <span class="kw">u = v = 2f</span> <span class="past-ref">CEE 2006; DSE 2019</span>.</li>' +
+        '<li><span class="kw">Reversibility of light:</span> When object and screen are separated by <span class="kw">D &gt; 4f</span>, there are <span class="kw">two lens positions</span> forming sharp images: one <span class="kw">magnified (u<sub>1</sub>, v<sub>1</sub>)</span> and one <span class="kw">diminished (u<sub>2</sub> = v<sub>1</sub>, v<sub>2</sub> = u<sub>1</sub>)</span> <span class="past-ref">DSE 2019, 2025</span>.</li>' +
+        '</ul>',
+      t3_sim_title: 'Interactive What-If Lab: Converging Lens &amp; Half-Lens Trap',
+      t3_lbl_f: 'Focal Length f (cm):',
+      t3_lbl_u: 'Object Distance u (cm):',
+      t3_lbl_block: 'What-If Card Blocking Aperture:',
+      t3_opt_none: 'Full Lens Unblocked (100% Light Transmission)',
+      t3_opt_top: 'Top Half Covered by Opaque Card [CEE 2002, DSE 2015, 2023]',
+
+      t4_concept: '<h2>4. Concept Check: Diverging Lenses &amp; Eye/Optics</h2>' +
+        '<div class="formula-box">Diverging Lens: Always Virtual, Erect, Diminished (v &lt; f, same side) &nbsp;|&nbsp; Power P = 1 / f(m)</div>' +
+        '<ul class="concept-list">' +
+        '<li><span class="kw">Diverging (concave) lens:</span> Thinner at the centre; parallel rays diverge outward as if originating from the <span class="kw">principal focus (F)</span> on the <span class="kw">same side as the incident light</span>. Regardless of <span class="kw">u</span>, the image is always <span class="kw">virtual, erect, and diminished</span>, located <span class="kw">between the lens and F</span> on the <span class="kw">same side as the object</span> <span class="past-ref">CEE 2004; DSE 2013, 2022</span>.</li>' +
+        '<li><span class="kw">Identifying converging vs diverging lenses:</span> Place the lens <span class="kw">close to printed text</span> (<span class="kw">u &lt; f</span>): a <span class="kw">converging lens</span> forms a <span class="kw">magnified erect image</span>, whereas a <span class="kw">diverging lens</span> forms a <span class="kw">diminished erect image</span> <span class="past-ref">CEE 2009; DSE 2018</span>.</li>' +
+        '<li><span class="kw">Short-sightedness (Myopia):</span> Eyeball is <span class="kw">too long</span> or eye lens is <span class="kw">too thick/strong</span>; rays from <span class="kw">distant objects</span> focus <span class="kw">in front of the retina</span>. Corrected using a <span class="kw">diverging (concave) lens</span> to diverge incoming rays before entering the eye <span class="past-ref">CEE 2005; DSE 2019, 2024</span>.</li>' +
+        '<li><span class="kw">Long-sightedness (Hypermetropia):</span> Eyeball is <span class="kw">too short</span> or eye lens is <span class="kw">too thin/weak</span>; rays from <span class="kw">near objects</span> focus <span class="kw">behind the retina</span>. Corrected using a <span class="kw">converging (convex) lens</span> <span class="past-ref">DSE 2017</span>.</li>' +
+        '<li><span class="kw">Optical instruments:</span> <span class="kw">Magnifying glass</span> (<span class="kw">u &lt; f</span> &rarr; virtual, erect, magnified); <span class="kw">Slide projector</span> (<span class="kw">f &lt; u &lt; 2f</span> &rarr; real, inverted, magnified, slide placed <span class="kw">upside down</span>); <span class="kw">Camera</span> (<span class="kw">u &gt; 2f</span> &rarr; real, inverted, diminished) <span class="past-ref">CEE 2003, 2010; DSE 2021</span>.</li>' +
+        '</ul>',
+      t4_sim_title: 'Interactive What-If Lab: Diverging Lens &amp; Eye Correction',
+      t4_lbl_mode: 'Optical System Mode:',
+      t4_opt_div: 'Diverging (Concave) Lens Ray Diagram [DSE 2013, 2022]',
+      t4_opt_myopia: 'Short-Sightedness (Myopia) & Diverging Correction [CEE 2005, DSE 2019]',
+      t4_opt_hyper: 'Long-Sightedness (Hypermetropia) & Converging Correction [DSE 2017]',
+      t4_lbl_f: 'Lens Focal Length Magnitude |f| (cm):',
+      t4_lbl_u: 'Object Distance u (cm) / Correction Power (%):',
+
+      t5_concept: '<h2>5. Concept Check: Lens Formula &amp; Exam Graphs</h2>' +
+        '<div class="formula-box">1/u + 1/v = 1/f &nbsp;|&nbsp; m = h<sub>i</sub>/h<sub>o</sub> = v/u &nbsp;|&nbsp; v = f&middot;m + f &nbsp;|&nbsp; u = f&middot;(1/m) + f</div>' +
+        '<ul class="concept-list">' +
+        '<li><span class="kw">Real-is-Positive Sign Convention:</span> <span class="kw">u &gt; 0</span> for real objects; <span class="kw">v &gt; 0</span> for <span class="kw">real images</span> (opposite side) and <span class="kw">v &lt; 0</span> for <span class="kw">virtual images</span> (same side); <span class="kw">f &gt; 0</span> for <span class="kw">converging lenses</span> and <span class="kw">f &lt; 0</span> for <span class="kw">diverging lenses</span> <span class="past-ref">CEE 2004; DSE 2016, 2022</span>.</li>' +
+        '<li><span class="kw">Graph of 1/v against 1/u:</span> Rearranging <span class="kw">1/v = &minus;(1/u) + 1/f</span> gives a straight line with <span class="kw">slope = &minus;1</span>, <span class="kw">y-intercept = 1/f</span>, and <span class="kw">x-intercept = 1/f</span> <span class="past-ref">CEE 2004; DSE 2016</span>.</li>' +
+        '<li><span class="kw">Graph of v against m:</span> Multiplying by <span class="kw">v</span> gives <span class="kw">v = f&middot;m + f</span>, a straight line with <span class="kw">slope = f</span> and <span class="kw">vertical intercept = f</span> (and horizontal intercept <span class="kw">m = &minus;1</span>) <span class="past-ref">DSE 2018, 2024</span>.</li>' +
+        '<li><span class="kw">Graph of u against 1/m:</span> Multiplying by <span class="kw">u</span> gives <span class="kw">u = f&middot;(1/m) + f</span>, a straight line with <span class="kw">slope = f</span> and <span class="kw">vertical intercept = f</span> <span class="past-ref">CEE 2009; DSE 2021</span>.</li>' +
+        '<li><span class="kw">Graphical determination of f (Ray-Intersection Method):</span> Plot rays joining <span class="kw">u</span> on x-axis to <span class="kw">v</span> on y-axis; all straight lines intersect at a common point <span class="kw">(f, f)</span> <span class="past-ref">DSE 2014, 2026</span>.</li>' +
+        '</ul>',
+      t5_sim_title: 'Interactive What-If Lab: Lens Equation &amp; DSE Linear Graphs',
+      t5_lbl_graph: 'HKDSE / HKCEE Past-Paper Linear Graph:',
+      t5_opt_inv: '1/v against 1/u (Intercepts = 1/f, Slope = −1) [CEE 2004, DSE 2016]',
+      t5_opt_vm: 'v against m (v = f·m + f, Slope = f, y-int = f) [DSE 2018, 2024]',
+      t5_opt_um: 'u against 1/m (u = f·(1/m) + f, Slope = f, y-int = f) [CEE 2009, DSE 2021]',
+      t5_lbl_f: 'Focal Length f (cm):',
+      t5_lbl_u: 'Object Distance u (cm):',
+
+      drill_title: 'Rapid What-If Concept Check Drill (2000–2026 Exam Traps)',
+      drill_btn_show: 'Show Key Concept Explanation',
+      drill_btn_next: 'Next What-If Question &rarr;',
+      sec_wi_title: 'More What-If Concept Check Questions (Exam Focus)',
+      sec_wi_btn_show: 'Show Key Concept Answer',
+      sec_wi_btn_hide: 'Hide Answer',
+      footer_txt: 'HKDSE &amp; HKCEE Physics Revision Lab &bull; Key exam marking terms are highlighted in <span class="kw">red and bold</span>.'
+    },
+    zh: {
+      hdr_title: 'HKDSE / HKCEE 物理：平面鏡、球面鏡與透鏡核心概念探索器',
+      hdr_sub: '2000–2026 歷屆試題概念總結及互動 <span style="color:#fca5a5;font-weight:700;">假設情境 (What-If)</span> 光線追蹤實驗室',
+      lang_btn: 'Chi / Eng (Switch to English)',
+      tabs: [
+        '1. 平面鏡與反射定律',
+        '2. 凹面鏡與凸面鏡',
+        '3. 會聚透鏡（凸透鏡）',
+        '4. 發散透鏡、視力矯正與光學儀器',
+        '5. 透鏡公式與公開試線性圖像'
+      ],
+
+      t1_concept: '<h2>1. 概念核對：平面鏡與反射定律</h2>' +
+        '<div class="formula-box">i = r &nbsp;|&nbsp; v = u &nbsp;|&nbsp; H<sub>min</sub> = &frac12; H<sub>人</sub> &nbsp;|&nbsp; &Delta;&theta;<sub>反射線</sub> = 2&Delta;&theta;<sub>鏡面</sub></div>' +
+        '<ul class="concept-list">' +
+        '<li><span class="kw">反射定律 (Laws of reflection)：</span><span class="kw">入射線</span>、<span class="kw">反射線</span>與<span class="kw">法線 (normal)</span> 均位於<span class="kw">同一平面</span>，且<span class="kw">入射角等於反射角 (i = r)</span>（兩者均由<span class="kw">法線</span>量度，而非由鏡面量度） <span class="past-ref">CEE 2001; DSE 2013</span>。</li>' +
+        '<li><span class="kw">平面鏡成像性質：</span>必定為<span class="kw">虛像 (virtual)</span>（不能投射在屏幕上）、<span class="kw">正立 (erect)</span>、<span class="kw">與物體等大 (same size)</span>、<span class="kw">左右倒置 (laterally inverted)</span>，且<span class="kw">像距等於物距 (v = u)</span> <span class="past-ref">CEE 2006; DSE 2016</span>。</li>' +
+        '<li><span class="kw">全身鏡最小高度：</span>要從頭到腳看見全身，垂直平面鏡的最小長度為<span class="kw">人身高度的一半 (H/2)</span>，且與人站在鏡前的<span class="kw">距離無關 (independent of distance)</span> <span class="past-ref">CEE 2004; DSE 2018</span>。</li>' +
+        '<li><span class="kw">平面鏡轉動與移動：</span>平面鏡轉動角度 <span class="kw">&theta;</span>，反射光線會轉動 <span class="kw">2&theta;</span>；平面鏡以速率 <span class="kw">v</span> 遠離物體時，像會以 <span class="kw">2v</span> 遠離物體 <span class="past-ref">DSE 2014, 2021</span>。</li>' +
+        '<li><span class="kw">漫反射與單向反射：</span>粗糙表面在每一微觀點仍遵守 <span class="kw">i = r</span>，但光線向<span class="kw">不同方向散射</span>（<span class="kw">漫反射 diffuse reflection</span>），故無法形成清晰影像 <span class="past-ref">DSE 2022</span>。</li>' +
+        '</ul>',
+      t1_sim_title: '互動假設實驗室：平面鏡視野與鏡面轉動',
+      t1_lbl_mode: '模擬模式：',
+      t1_opt_rot: '平面鏡轉動 (θ → 2θ) 與像位置變化 [DSE 2014, 2021]',
+      t1_opt_fov: '全身鏡最小高度與視野範圍 [CEE 2004, DSE 2018]',
+      t1_lbl_u: '物體／觀察者與平面鏡距離 (u, m)：',
+      t1_lbl_ang: '鏡面轉動角度 (θ) ／ 鏡子高度比例：',
+
+      t2_concept: '<h2>2. 概念核對：凹面鏡與凸面鏡（球面鏡）</h2>' +
+        '<div class="formula-box">f = R / 2 &nbsp;|&nbsp; 1/u + 1/v = 1/f &nbsp;|&nbsp; m = v/u &nbsp;(凹面鏡 f &gt; 0，凸面鏡 f &lt; 0)</div>' +
+        '<ul class="concept-list">' +
+        '<li><span class="kw">凹面鏡 (Concave mirror，會聚，f &gt; 0)：</span>靠近<span class="kw">主軸 (principal axis)</span> 的平行光線（<span class="kw">近軸光線 paraxial rays</span>）經反射後會聚於鏡前的<span class="kw">主焦點 (F)</span>。成像性質取決於<span class="kw">物距 u</span>：<span class="kw">u &gt; f</span> 時成<span class="kw">倒立實像</span>；<span class="kw">u = f</span> 時成無限遠像；<span class="kw">u &lt; f</span> 時成<span class="kw">正立、放大虛像</span> <span class="past-ref">CEE 2003, 2010; DSE 2016</span>。</li>' +
+        '<li><span class="kw">凸面鏡 (Convex mirror，發散，f &lt; 0)：</span>平行光線經反射後發散，看似由鏡後的<span class="kw">虛焦點 (F)</span> 射出。無論物距為何，凸面鏡永遠形成<span class="kw">正立、縮小、虛像</span> <span class="past-ref">CEE 2007; DSE 2020, 2025</span>。</li>' +
+        '<li><span class="kw">寬廣視野：</span>相同尺寸下，<span class="kw">凸面鏡</span>比平面鏡提供更<span class="kw">寬廣的視野 (wider field of view)</span>，因此廣泛用作<span class="kw">汽車側鏡</span>及<span class="kw">道路／商店防盜鏡</span> <span class="past-ref">CEE 2007; DSE 2020</span>。</li>' +
+        '<li><span class="kw">凹面鏡應用：</span>用作<span class="kw">化妝鏡／剃鬚鏡</span>（<span class="kw">u &lt; f</span> 產生<span class="kw">正立放大虛像</span>）、<span class="kw">太陽能煮食爐</span>（平行太陽光會聚於 <span class="kw">F</span>）及<span class="kw">汽車頭燈反光罩</span>（燈泡置於 <span class="kw">F</span> 射出<span class="kw">平行光束</span>） <span class="past-ref">DSE 2016</span>。</li>' +
+        '<li><span class="kw">三條作圖規則：</span>(1) 平行主軸的光線反射後通過（或看似來自）<span class="kw">F</span>；(2) 通過（或射向）<span class="kw">F</span> 的光線反射後<span class="kw">平行主軸</span>；(3) 通過<span class="kw">曲率中心 (C)</span> 的光線<span class="kw">沿原路反射</span> <span class="past-ref">CEE 2005; DSE 2019</span>。</li>' +
+        '</ul>',
+      t2_sim_title: '互動假設實驗室：球面鏡光線追蹤模擬器',
+      t2_lbl_type: '球面鏡種類：',
+      t2_opt_concave: '凹面鏡 (會聚，f > 0) [CEE 2003, DSE 2016]',
+      t2_opt_convex: '凸面鏡 (發散，f < 0) [CEE 2007, DSE 2020]',
+      t2_lbl_f: '焦距量值 |f| (cm)：',
+      t2_lbl_u: '物距 u (cm)：',
+
+      t3_concept: '<h2>3. 概念核對：會聚透鏡（凸透鏡）與光線圖</h2>' +
+        '<div class="formula-box">u &gt; 2f: 倒立縮小實像 &nbsp;|&nbsp; f &lt; u &lt; 2f: 倒立放大實像 &nbsp;|&nbsp; u &lt; f: 正立放大虛像</div>' +
+        '<ul class="concept-list">' +
+        '<li><span class="kw">會聚作用：</span><span class="kw">凸透鏡（會聚透鏡）</span>中央較厚，把平行光線向內折射會聚於另一側的<span class="kw">主焦點 (F)</span>。<span class="kw">較厚的透鏡</span>（曲率半徑較小）具有<span class="kw">較短的焦距 (f)</span> <span class="past-ref">CEE 2001; DSE 2014</span>。</li>' +
+        '<li><span class="kw">實像與虛像：</span>只有<span class="kw">實像 (real images)</span>（<span class="kw">u &gt; f</span>，必定<span class="kw">倒立</span>）能投射在<span class="kw">半透明屏幕</span>上，因為光線真實會聚於該處；<span class="kw">虛像 (virtual images)</span>（<span class="kw">u &lt; f</span>，<span class="kw">正立放大</span>）則不能投射在屏幕上 <span class="past-ref">CEE 2008; DSE 2017</span>。</li>' +
+        '<li><span class="kw">遮擋半邊透鏡（經典公開試陷阱！）：</span>用<span class="kw">不透明卡紙</span>遮蓋透鏡的上半部或下半部，<span class="kw">並不會令影像缺去一半</span>！屏幕上的<span class="kw">完整影像</span>仍保持在<span class="kw">相同位置及相同大小</span>，因為<span class="kw">物體每一點發出的光線</span>仍可穿過<span class="kw">未被遮擋的另一半透鏡</span>，只是影像<span class="kw">光度變暗 (dimmer / less bright)</span> <span class="past-ref">CEE 2002; DSE 2015, 2023</span>。</li>' +
+        '<li><span class="kw">物體與屏幕的最短距離：</span>要在屏幕上形成清晰實像，物體與屏幕之間的距離必須<span class="kw">至少為 4f (u + v &ge; 4f)</span>，當 <span class="kw">u = v = 2f</span> 時達到最短距離 <span class="past-ref">CEE 2006; DSE 2019</span>。</li>' +
+        '<li><span class="kw">光路可逆性 (Reversibility of light)：</span>當物體與屏幕相距 <span class="kw">D &gt; 4f</span> 時，存在<span class="kw">兩個透鏡位置</span>可形成清晰實像：一個為<span class="kw">放大實像 (u<sub>1</sub>, v<sub>1</sub>)</span>，另一個為<span class="kw">縮小實像 (u<sub>2</sub> = v<sub>1</sub>, v<sub>2</sub> = u<sub>1</sub>)</span> <span class="past-ref">DSE 2019, 2025</span>。</li>' +
+        '</ul>',
+      t3_sim_title: '互動假設實驗室：會聚透鏡與遮擋半邊透鏡實驗',
+      t3_lbl_f: '焦距 f (cm)：',
+      t3_lbl_u: '物距 u (cm)：',
+      t3_lbl_block: '假設用不透明卡紙遮擋透鏡：',
+      t3_opt_none: '完整透鏡無遮擋（100% 透光率）',
+      t3_opt_top: '用不透明卡紙遮蓋上半部透鏡 [CEE 2002, DSE 2015, 2023]',
+
+      t4_concept: '<h2>4. 概念核對：發散透鏡、視力矯正與光學儀器</h2>' +
+        '<div class="formula-box">發散透鏡：永遠形成正立、縮小、虛像（同側，v &lt; f） &nbsp;|&nbsp; 光焦度 P = 1 / f(m)</div>' +
+        '<ul class="concept-list">' +
+        '<li><span class="kw">發散透鏡（凹透鏡）：</span>中央較薄；平行光線經折射後向外發散，看似從<span class="kw">入射光同側的主焦點 (F)</span> 射出。無論物距 <span class="kw">u</span> 為何，發散透鏡永遠形成<span class="kw">正立、縮小、虛像</span>，位於<span class="kw">物體同側且在透鏡與 F 之間</span> <span class="past-ref">CEE 2004; DSE 2013, 2022</span>。</li>' +
+        '<li><span class="kw">分辨會聚透鏡與發散透鏡：</span>將透鏡<span class="kw">貼近書本文字</span>（<span class="kw">u &lt; f</span>）：<span class="kw">會聚透鏡</span>形成<span class="kw">正立放大虛像</span>，而<span class="kw">發散透鏡</span>則形成<span class="kw">正立縮小虛像</span> <span class="past-ref">CEE 2009; DSE 2018</span>。</li>' +
+        '<li><span class="kw">近視 (Short-sightedness / Myopia)：</span>眼球<span class="kw">過長</span>或晶狀體<span class="kw">過厚／會聚能力過強</span>，導致<span class="kw">遠處物體</span>的光線聚焦在<span class="kw">視網膜前方 (in front of retina)</span>。須佩戴<span class="kw">發散透鏡（凹透鏡）</span>先將光線發散再進入眼睛矯正 <span class="past-ref">CEE 2005; DSE 2019, 2024</span>。</li>' +
+        '<li><span class="kw">遠視 (Long-sightedness / Hypermetropia)：</span>眼球<span class="kw">過短</span>或晶狀體<span class="kw">過薄／會聚能力不足</span>，導致<span class="kw">近處物體</span>的光線聚焦在<span class="kw">視網膜後方 (behind retina)</span>。須佩戴<span class="kw">會聚透鏡（凸透鏡）</span>矯正 <span class="past-ref">DSE 2017</span>。</li>' +
+        '<li><span class="kw">常見光學儀器：</span><span class="kw">放大鏡</span>（<span class="kw">u &lt; f</span> &rarr; 正立放大虛像）；<span class="kw">幻燈機</span>（<span class="kw">f &lt; u &lt; 2f</span> &rarr; 倒立放大實像，幻燈片須<span class="kw">倒置插入</span>）；<span class="kw">照相機</span>（<span class="kw">u &gt; 2f</span> &rarr; 倒立縮小實像） <span class="past-ref">CEE 2003, 2010; DSE 2021</span>。</li>' +
+        '</ul>',
+      t4_sim_title: '互動假設實驗室：發散透鏡與近視／遠視矯正',
+      t4_lbl_mode: '光學系統模式：',
+      t4_opt_div: '發散（凹）透鏡光線圖 [DSE 2013, 2022]',
+      t4_opt_myopia: '近視眼 (Myopia) 與發散透鏡矯正 [CEE 2005, DSE 2019]',
+      t4_opt_hyper: '遠視眼 (Hypermetropia) 與會聚透鏡矯正 [DSE 2017]',
+      t4_lbl_f: '透鏡焦距量值 |f| (cm)：',
+      t4_lbl_u: '物距 u (cm) ／ 矯正鏡片度數 (%)：',
+
+      t5_concept: '<h2>5. 概念核對：透鏡公式、放大率與歷屆圖像</h2>' +
+        '<div class="formula-box">1/u + 1/v = 1/f &nbsp;|&nbsp; m = h<sub>i</sub>/h<sub>o</sub> = v/u &nbsp;|&nbsp; v = f&middot;m + f &nbsp;|&nbsp; u = f&middot;(1/m) + f</div>' +
+        '<ul class="concept-list">' +
+        '<li><span class="kw">「實為正」符號規則 (Real-is-Positive)：</span>實物 <span class="kw">u &gt; 0</span>；<span class="kw">實像 v &gt; 0</span>（異側）而<span class="kw">虛像 v &lt; 0</span>（同側）；<span class="kw">會聚透鏡 f &gt; 0</span> 而<span class="kw">發散透鏡 f &lt; 0</span> <span class="past-ref">CEE 2004; DSE 2016, 2022</span>。</li>' +
+        '<li><span class="kw">1/v 對 1/u 線性圖像：</span>改寫公式得 <span class="kw">1/v = &minus;(1/u) + 1/f</span>，為一條<span class="kw">斜率 = &minus;1</span>、<span class="kw">y 截距 = 1/f</span> 及 <span class="kw">x 截距 = 1/f</span> 的直線 <span class="past-ref">CEE 2004; DSE 2016</span>。</li>' +
+        '<li><span class="kw">v 對 m 線性圖像：</span>全式乘以 <span class="kw">v</span> 得 <span class="kw">v = f&middot;m + f</span>，為一條<span class="kw">斜率 = f</span> 及<span class="kw">縱軸截距 = f</span>（橫軸截距 <span class="kw">m = &minus;1</span>）的直線 <span class="past-ref">DSE 2018, 2024</span>。</li>' +
+        '<li><span class="kw">u 對 1/m 線性圖像：</span>全式乘以 <span class="kw">u</span> 得 <span class="kw">u = f&middot;(1/m) + f</span>，為一條<span class="kw">斜率 = f</span> 及<span class="kw">縱軸截距 = f</span> 的直線 <span class="past-ref">CEE 2009; DSE 2021</span>。</li>' +
+        '<li><span class="kw">圖解法求焦距 f（連線相交法）：</span>在座標軸上分別標示物距 <span class="kw">u</span>（x 軸）與像距 <span class="kw">v</span>（y 軸）並連成直線，所有直線必定相交於同一點 <span class="kw">(f, f)</span> <span class="past-ref">DSE 2014, 2026</span>。</li>' +
+        '</ul>',
+      t5_sim_title: '互動假設實驗室：透鏡公式與公開試線性圖像繪圖器',
+      t5_lbl_graph: 'HKDSE / HKCEE 歷屆試題線性圖像類型：',
+      t5_opt_inv: '1/v 對 1/u（截距 = 1/f，斜率 = −1）[CEE 2004, DSE 2016]',
+      t5_opt_vm: 'v 對 m（v = f·m + f，斜率 = f，y截距 = f）[DSE 2018, 2024]',
+      t5_opt_um: 'u 對 1/m（u = f·(1/m) + f，斜率 = f，y截距 = f）[CEE 2009, DSE 2021]',
+      t5_lbl_f: '焦距 f (cm)：',
+      t5_lbl_u: '物距 u (cm)：',
+
+      drill_title: '快速假設情境概念測試 (2000–2026 歷屆考試陷阱題)',
+      drill_btn_show: '顯示關鍵概念解析',
+      drill_btn_next: '下一道假設問題 &rarr;',
+      sec_wi_title: '更多假設情境概念核對題（公開試重點精選）',
+      sec_wi_btn_show: '顯示關鍵概念答案',
+      sec_wi_btn_hide: '隱藏答案',
+      footer_txt: 'HKDSE &amp; HKCEE 物理溫習模擬實驗室 &bull; 公開試得分關鍵詞以<span class="kw">紅色粗體</span>標示。'
+    }
+  };
+
+  const sectionWhatIfs = {
+    t1: [
+      {
+        q_en: 'What if an object moves towards a <span class="kw">plane mirror</span> at speed <span class="kw">v</span> while the mirror itself is also moved towards the object at speed <span class="kw">u</span>? What is the <span class="kw">speed of the image</span> relative to the ground?',
+        a_en: 'The image moves towards the object at speed <span class="kw">2u + v</span>! Relative to the mirror, the object approaches at <span class="kw">u + v</span>, so the <span class="kw">virtual image</span> also approaches the mirror at <span class="kw">u + v</span> (since <span class="kw">image distance equals object distance</span>). Adding the mirror\'s own speed <span class="kw">u</span> towards the object gives <span class="kw">u + (u + v) = 2u + v</span> relative to the ground <span class="past-ref">DSE 2021</span>.',
+        q_zh: '假設一物體以速率 <span class="kw">v</span> 移向<span class="kw">平面鏡</span>，同時平面鏡本身亦以速率 <span class="kw">u</span> 移向該物體，則<span class="kw">像相對於地面的移動速率</span>是多少？',
+        a_zh: '像以速率 <span class="kw">2u + v</span> 移向物體！相對於平面鏡，物體以 <span class="kw">u + v</span> 靠近鏡面，由於<span class="kw">像距等於物距</span>，<span class="kw">虛像</span>亦以 <span class="kw">u + v</span> 靠近鏡面；再加上鏡面本身向物體移動的速率 <span class="kw">u</span>，故相對於地面的速率為 <span class="kw">u + (u + v) = 2u + v</span> <span class="past-ref">DSE 2021</span>。'
+      },
+      {
+        q_en: 'What if a <span class="kw">plane mirror</span> is placed horizontally at the bottom of a swimming pool filled with water (<span class="kw">n = 1.33</span>), and a light ray strikes the water surface at <span class="kw">angle of incidence i</span>? Does the emergent ray leave <span class="kw">parallel to the incident ray</span>?',
+        a_en: '<span class="kw">Yes!</span> By <span class="kw">Snell\'s law</span> (<span class="kw">sin i = n sin r</span>), the ray refracts into water at angle <span class="kw">r</span>, hits the horizontal mirror at <span class="kw">angle of incidence r</span>, and reflects at <span class="kw">angle of reflection r</span>. Upon reaching the water-air interface at angle <span class="kw">r</span>, it refracts back into air at <span class="kw">emergent angle i</span>, leaving <span class="kw">parallel to the incident ray</span> (only <span class="kw">laterally displaced</span>) <span class="past-ref">CEE 2008; DSE 2015</span>.',
+        q_zh: '假設將一塊<span class="kw">平面鏡</span>水平放置於注滿水（<span class="kw">折射率 n = 1.33</span>）的泳池底部，一束光線以<span class="kw">入射角 i</span> 射向水面，最終射出水面的光線是否與<span class="kw">原入射光線平行</span>？',
+        a_zh: '<span class="kw">是！</span>根據<span class="kw">斯涅耳定律</span>（<span class="kw">sin i = n sin r</span>），光線以折射角 <span class="kw">r</span> 進入水中，以<span class="kw">入射角 r</span> 射中水平鏡面並以<span class="kw">反射角 r</span> 反射；光線回到水與空氣界面時入射角仍為 <span class="kw">r</span>，故以<span class="kw">出射角 i</span> 折射回空氣中，與<span class="kw">原入射光線平行</span>（僅產生<span class="kw">側向位移</span>） <span class="past-ref">CEE 2008; DSE 2015</span>。'
+      },
+      {
+        q_en: 'What if you stand in front of a vertical <span class="kw">plane mirror</span> on a wall and step backwards from <span class="kw">1 m to 3 m away</span>? Does the <span class="kw">minimum mirror height</span> needed to see your full body increase, decrease, or stay unchanged?',
+        a_en: 'It <span class="kw">stays unchanged at half your height (H/2)</span>! By <span class="kw">similar triangles</span> between your eyes, the mirror edges, and your virtual image, the required mirror length depends <span class="kw">only on your height</span> and is <span class="kw">independent of your distance</span> from the mirror (though your <span class="kw">field of view of the background room narrows</span> as you step back) <span class="past-ref">CEE 2004; DSE 2018</span>.',
+        q_zh: '假設你站在牆上垂直<span class="kw">平面鏡</span>前，由距離鏡面 <span class="kw">1 m 向後退至 3 m</span>，能看見全身所需的<span class="kw">最小鏡長</span>會增加、減少還是保持不變？',
+        a_zh: '最小鏡長<span class="kw">保持不變，仍為身高的一半 (H/2)</span>！根據眼睛、鏡面邊緣與虛像之間的<span class="kw">相似三角形</span>關係，所需鏡長<span class="kw">只取決於人的身高</span>，與人離鏡的<span class="kw">距離無關</span>（不過後退時從鏡中看見<span class="kw">背後房間的視野會變窄</span>） <span class="past-ref">CEE 2004; DSE 2018</span>。'
+      }
+    ],
+    t2: [
+      {
+        q_en: 'What if a <span class="kw">concave mirror</span> of focal length <span class="kw">f</span> is completely submerged in water (<span class="kw">refractive index n = 1.33</span>)? Does its <span class="kw">focal length</span> change?',
+        a_en: '<span class="kw">No!</span> Mirror image formation relies on the <span class="kw">law of reflection (i = r)</span>, which is <span class="kw">independent of the refractive index</span> of the surrounding medium. Thus <span class="kw">f = R/2 remains unchanged</span> (unlike a glass lens, whose focal length increases in water) <span class="past-ref">CEE 2006; DSE 2017</span>.',
+        q_zh: '假設將一塊焦距為 <span class="kw">f</span> 的<span class="kw">凹面鏡</span>完全浸沒在水中（<span class="kw">折射率 n = 1.33</span>），它的<span class="kw">焦距</span>會否改變？',
+        a_zh: '<span class="kw">不會！</span>面鏡成像基於<span class="kw">反射定律 (i = r)</span>，與周圍介質的<span class="kw">折射率無關</span>，因此 <span class="kw">f = R/2 保持不變</span>（與玻璃透鏡浸入水中後焦距變長完全不同） <span class="past-ref">CEE 2006; DSE 2017</span>。'
+      },
+      {
+        q_en: 'What if an object is placed between the <span class="kw">pole P</span> and <span class="kw">principal focus F</span> of a <span class="kw">concave mirror</span> (<span class="kw">u &lt; f</span>), and you try to capture the image on a <span class="kw">white screen</span>? Why does no image appear, and where must your eye be to see it?',
+        a_en: 'When <span class="kw">u &lt; f</span>, the reflected rays <span class="kw">diverge</span> after striking the mirror, forming a <span class="kw">virtual, erect, and magnified image</span> behind the mirror. Because light rays do <span class="kw">not actually converge</span>, <span class="kw">no image can be captured on a screen</span>; your eye must <span class="kw">look directly into the mirror</span> along the reflected rays <span class="past-ref">CEE 2003; DSE 2016</span>.',
+        q_zh: '假設將物體放在<span class="kw">凹面鏡</span>的<span class="kw">鏡頂 P 與主焦點 F 之間</span>（<span class="kw">u &lt; f</span>），並嘗試用<span class="kw">白色屏幕</span>接收影像，為何屏幕上沒有影像？眼睛應放在何處才能看見它？',
+        a_zh: '當 <span class="kw">u &lt; f</span> 時，光線經凹面鏡反射後向外<span class="kw">發散</span>，在鏡後形成<span class="kw">正立、放大、虛像</span>。由於光線並未<span class="kw">真實會聚</span>，故<span class="kw">無法在屏幕上形成實像</span>；觀察者必須<span class="kw">逆著反射光線望向鏡內</span>才能看見該虛像 <span class="past-ref">CEE 2003; DSE 2016</span>。'
+      },
+      {
+        q_en: 'What if a <span class="kw">plane mirror</span> in a convenience store is replaced by a <span class="kw">convex mirror</span> of the <span class="kw">same aperture size</span> as a security mirror? How do <span class="kw">image size</span> and <span class="kw">field of view</span> change?',
+        a_en: 'The image becomes <span class="kw">diminished and erect</span> (smaller than in a plane mirror), allowing the <span class="kw">convex mirror</span> to provide a much <span class="kw">wider field of view</span>, although objects appear <span class="kw">further away than they actually are</span> <span class="past-ref">CEE 2007; DSE 2020, 2025</span>.',
+        q_zh: '假設將便利店內的<span class="kw">平面鏡</span>更換為相同鏡面尺寸的<span class="kw">凸面鏡</span>作防盜鏡，所成的<span class="kw">像大小</span>與<span class="kw">視野範圍</span>有何變化？',
+        a_zh: '影像會變成<span class="kw">正立且縮小</span>（較平面鏡所成的像小），令<span class="kw">凸面鏡</span>能夠提供更<span class="kw">寬廣的視野</span>，但同時會令物體看起來<span class="kw">比實際距離更遠</span> <span class="past-ref">CEE 2007; DSE 2020, 2025</span>。'
+      }
+    ],
+    t3: [
+      {
+        q_en: 'What if a thin <span class="kw">converging glass lens</span> (<span class="kw">n<sub>glass</sub> = 1.5</span>) is immersed in a transparent liquid with <span class="kw">refractive index n<sub>liquid</sub> = 1.6</span> (higher than glass)? Does it still <span class="kw">converge</span> parallel rays?',
+        a_en: '<span class="kw">No!</span> Because the glass is now <span class="kw">optically less dense</span> than the surrounding liquid, rays bend <span class="kw">away from the normal</span> upon entering the lens and <span class="kw">towards the normal</span> upon exiting—causing parallel rays to <span class="kw">diverge</span>! Thus the convex lens behaves as a <span class="kw">diverging lens</span> with a <span class="kw">virtual focus</span> <span class="past-ref">CEE 2010; DSE 2020</span>.',
+        q_zh: '假設將一塊薄<span class="kw">會聚玻璃透鏡</span>（<span class="kw">n<sub>玻璃</sub> = 1.5</span>）浸入<span class="kw">折射率 n<sub>液體</sub> = 1.6</span>（高於玻璃）的透明液體中，它是否仍能<span class="kw">會聚</span>平行光線？',
+        a_zh: '<span class="kw">不會！</span>由於玻璃相對於該液體變成<span class="kw">光疏介質</span>，光線進入透鏡時會<span class="kw">偏離法線</span>折射，射出時則<span class="kw">偏向法線</span>折射，導致平行光線向外<span class="kw">發散</span>！因此該凸透鏡會變成具有<span class="kw">虛焦點</span>的<span class="kw">發散透鏡</span> <span class="past-ref">CEE 2010; DSE 2020</span>。'
+      },
+      {
+        q_en: 'What if an illuminated object and a screen are fixed at a distance <span class="kw">D &lt; 4f</span> apart? How many <span class="kw">sharp real images</span> can be formed on the screen by sliding a <span class="kw">converging lens</span> of focal length <span class="kw">f</span> between them?',
+        a_en: '<span class="kw">Zero!</span> By the lens formula, the <span class="kw">minimum separation between a real object and a real image</span> for a converging lens is <span class="kw">4f</span> (occurring when <span class="kw">u = v = 2f</span>). When <span class="kw">D &lt; 4f</span>, no real image can be focused on the screen at any lens position <span class="past-ref">CEE 2006; DSE 2019</span>.',
+        q_zh: '假設發光物體與屏幕固定相距 <span class="kw">D &lt; 4f</span>，將一塊焦距為 <span class="kw">f</span> 的<span class="kw">會聚透鏡</span>在兩者之間滑動，可在屏幕上形成多少個<span class="kw">清晰實像</span>？',
+        a_zh: '<span class="kw">零個！</span>根據透鏡公式，會聚透鏡在實物與實像之間所需的<span class="kw">最短距離為 4f</span>（當 <span class="kw">u = v = 2f</span> 時達到）。若 <span class="kw">D &lt; 4f</span>，無論透鏡移至任何位置均無法在屏幕上成清晰實像 <span class="past-ref">CEE 2006; DSE 2019</span>。'
+      },
+      {
+        q_en: 'What if <span class="kw">white light</span> passes through a <span class="kw">converging lens</span>? Why do <span class="kw">red rays</span> and <span class="kw">violet rays</span> focus at slightly different distances (<span class="kw">chromatic aberration</span>), and which color has the <span class="kw">shorter focal length</span>?',
+        a_en: 'Glass has a slightly <span class="kw">higher refractive index for violet light</span> than for red light (<span class="kw">dispersion</span>). Consequently, <span class="kw">violet light bends more strongly</span> toward the principal axis and focuses closer to the lens, giving <span class="kw">violet light a shorter focal length</span> than red light <span class="past-ref">CEE 2004; DSE 2018</span>.',
+        q_zh: '假設<span class="kw">白光</span>穿過一塊<span class="kw">會聚透鏡</span>，為何<span class="kw">紅光</span>與<span class="kw">紫光</span>會聚焦在略為不同的距離（<span class="kw">色差 chromatic aberration</span>）？哪種色光的<span class="kw">焦距較短</span>？',
+        a_zh: '玻璃對<span class="kw">紫光的折射率略高於紅光</span>（<span class="kw">色散現象</span>），因此<span class="kw">紫光的偏折程度較大</span>，會聚於較靠近透鏡的位置，即<span class="kw">紫光的焦距較紅光短</span> <span class="past-ref">CEE 2004; DSE 2018</span>。'
+      }
+    ],
+    t4: [
+      {
+        q_en: 'What if you look through a <span class="kw">diverging lens</span> at a distant object and slowly move the lens <span class="kw">closer to the object</span>? How do the <span class="kw">image nature, orientation, and size</span> change?',
+        a_en: 'The image remains <span class="kw">virtual, erect, and diminished</span> for <span class="kw">all object positions</span>, while its size <span class="kw">gradually increases</span> (approaching the <span class="kw">actual object size</span>) as the object distance <span class="kw">u approaches zero</span> <span class="past-ref">CEE 2004; DSE 2013, 2022</span>.',
+        q_zh: '假設你透過一塊<span class="kw">發散透鏡</span>觀看遠處物體，並將透鏡慢慢<span class="kw">移近物體</span>，影像的<span class="kw">性質、正倒及大小</span>會有何變化？',
+        a_zh: '無論物體位於任何位置，影像始終保持為<span class="kw">虛像、正立及縮小</span>；但隨物距 <span class="kw">u 趨近於零</span>，影像大小會<span class="kw">逐漸增大</span>（趨近於<span class="kw">物體的實際大小</span>） <span class="past-ref">CEE 2004; DSE 2013, 2022</span>。'
+      },
+      {
+        q_en: 'What if a person with <span class="kw">short-sightedness (myopia)</span> removes their <span class="kw">diverging spectacles</span> and moves a book <span class="kw">closer to their eyes</span>? Why can they read clearly without glasses at short distances?',
+        a_en: 'A <span class="kw">short-sighted eye</span> has <span class="kw">excessive converging power</span> (or an <span class="kw">elongated eyeball</span>). Light rays entering the eye from a <span class="kw">nearby object diverge more strongly</span> than parallel rays from distant objects, allowing the eye lens to focus them sharply <span class="kw">onto the retina</span> without needing diverging glasses <span class="past-ref">CEE 2005; DSE 2019</span>.',
+        q_zh: '假設一名患<span class="kw">近視</span>的人摘下<span class="kw">發散鏡片眼鏡</span>，並將書本<span class="kw">移近眼睛</span>，為何他在近距離無需戴眼鏡也能清晰閱讀？',
+        a_zh: '<span class="kw">近視眼</span>的晶狀體<span class="kw">會聚能力過強</span>（或<span class="kw">眼球過長</span>）；來自<span class="kw">近處物體的光線發散程度較大</span>（不像遠處平行光線），因此無需額外發散透鏡也能使光線剛好聚焦在<span class="kw">視網膜上</span> <span class="past-ref">CEE 2005; DSE 2019</span>。'
+      },
+      {
+        q_en: 'What if you are given two glass lenses of <span class="kw">identical diameter and center thickness</span>—one <span class="kw">converging</span> and one <span class="kw">diverging</span>—without touching their surfaces? How can you distinguish them optically?',
+        a_en: 'Hold each lens <span class="kw">close to printed text</span> (<span class="kw">u &lt; f</span>): the <span class="kw">converging lens</span> forms a <span class="kw">magnified, erect virtual image</span>, whereas the <span class="kw">diverging lens</span> always forms a <span class="kw">diminished, erect virtual image</span> <span class="past-ref">CEE 2009; DSE 2018</span>.',
+        q_zh: '假設有兩塊<span class="kw">直徑與中央厚度完全相同</span>的玻璃透鏡（一塊為<span class="kw">會聚透鏡</span>，另一塊為<span class="kw">發散透鏡</span>），在不觸摸鏡面的情況下如何用光學方法分辨兩者？',
+        a_zh: '將兩塊透鏡分別<span class="kw">貼近印刷文字</span>（<span class="kw">u &lt; f</span>）觀察：<span class="kw">會聚透鏡</span>會形成<span class="kw">正立、放大的虛像</span>，而<span class="kw">發散透鏡</span>則永遠形成<span class="kw">正立、縮小的虛像</span> <span class="past-ref">CEE 2009; DSE 2018</span>。'
+      }
+    ],
+    t5: [
+      {
+        q_en: 'What if you plot a graph of <span class="kw">image distance v against object distance u</span> for a real image formed by a <span class="kw">converging lens</span>? What are the <span class="kw">asymptotes</span> and the coordinates of its intersection with the line <span class="kw">v = u</span>?',
+        a_en: 'The curve is a <span class="kw">rectangular hyperbola</span> with vertical and horizontal <span class="kw">asymptotes at u = f and v = f</span> (since as u &rarr; &infin;, v &rarr; f). It intersects the line <span class="kw">v = u</span> at <span class="kw">(2f, 2f)</span>, where <span class="kw">linear magnification m = 1</span> (same-size real inverted image) <span class="past-ref">CEE 2003; DSE 2015</span>.',
+        q_zh: '假設為<span class="kw">會聚透鏡</span>所成的實像繪製<span class="kw">像距 v 對物距 u</span> 的關係曲線，該曲線的<span class="kw">漸近線</span>及與直線 <span class="kw">v = u</span> 的交點座標是什麼？',
+        a_zh: '該曲線為一條<span class="kw">直角雙曲線</span>，其垂直與水平<span class="kw">漸近線分別為 u = f 及 v = f</span>（因 u &rarr; &infin; 時 v &rarr; f）；曲線與直線 <span class="kw">v = u</span> 相交於 <span class="kw">(2f, 2f)</span>，該點對應<span class="kw">線性放大率 m = 1</span>（等大倒立實像） <span class="past-ref">CEE 2003; DSE 2015</span>。'
+      },
+      {
+        q_en: 'What if a graph of <span class="kw">1/v against 1/u</span> is plotted for a converging lens of <span class="kw">higher optical power</span> (<span class="kw">shorter focal length f</span>)? How do the <span class="kw">x-intercept, y-intercept, and slope</span> change?',
+        a_en: 'From <span class="kw">1/v = &minus;(1/u) + 1/f</span>, a shorter <span class="kw">f</span> makes <span class="kw">1/f larger</span>, so <span class="kw">both the x-intercept (1/f) and y-intercept (1/f) increase</span> (shifting parallel and further from the origin), while the <span class="kw">slope remains unchanged at &minus;1</span> <span class="past-ref">CEE 2004; DSE 2016</span>.',
+        q_zh: '假設換用<span class="kw">光焦度更高</span>（<span class="kw">焦距 f 更短</span>）的會聚透鏡繪製 <span class="kw">1/v 對 1/u</span> 圖像，其 <span class="kw">x 截距、y 截距及斜率</span>會有何變化？',
+        a_zh: '根據 <span class="kw">1/v = &minus;(1/u) + 1/f</span>，焦距 <span class="kw">f</span> 變短會令 <span class="kw">1/f 增大</span>，因此 <span class="kw">x 截距 (1/f) 與 y 截距 (1/f) 均會增大</span>（整條直線平行向外遠離原點），而<span class="kw">斜率則維持 &minus;1 不變</span> <span class="past-ref">CEE 2004; DSE 2016</span>。'
+      },
+      {
+        q_en: 'What if a student plots <span class="kw">linear magnification m against image distance v</span> for a converging lens (<span class="kw">m = v/f &minus; 1</span>)? What do the <span class="kw">slope</span> and the <span class="kw">v-intercept (where m = 0)</span> physically represent?',
+        a_en: 'Comparing <span class="kw">m = (1/f)v &minus; 1</span> with <span class="kw">y = Mx + c</span>: the <span class="kw">slope equals 1/f (the optical power of the lens)</span>, and the <span class="kw">horizontal v-intercept (where m = 0) equals the focal length f</span>, corresponding to <span class="kw">parallel rays from an object at infinity</span> focusing at F <span class="past-ref">DSE 2018, 2024</span>.',
+        q_zh: '假設學生為會聚透鏡繪製<span class="kw">線性放大率 m 對像距 v</span> 的圖像（<span class="kw">m = v/f &minus; 1</span>），直線的<span class="kw">斜率</span>及 <span class="kw">v 軸截距（即 m = 0 處）</span>分別代表什麼物理量？',
+        a_zh: '將 <span class="kw">m = (1/f)v &minus; 1</span> 與直線方程 <span class="kw">y = Mx + c</span> 比較：<span class="kw">斜率等於 1/f（透鏡的光焦度）</span>，而 <span class="kw">m = 0 處的水平 v 軸截距等於焦距 f</span>，代表來自<span class="kw">無限遠物體的平行光線</span>會聚於主焦點 F <span class="past-ref">DSE 2018, 2024</span>。'
+      }
+    ]
+  };
+
+  function renderSectionWhatIfs() {
+    const t = i18n[lang];
+    ['t1', 't2', 't3', 't4', 't5'].forEach(function(secId) {
+      const container = document.getElementById(secId + '_more_whatif');
+      if (!container) return;
+      const list = sectionWhatIfs[secId];
+      let html = '<h3>' + t.sec_wi_title + '</h3>';
+      list.forEach(function(item, idx) {
+        const qText = lang === 'en' ? item.q_en : item.q_zh;
+        const aText = lang === 'en' ? item.a_en : item.a_zh;
+        const ansId = secId + '_wi_ans_' + idx;
+        html += '<div class="wi-item">' +
+          '<div class="wi-q">What-If Q' + (idx + 1) + ': ' + qText + '</div>' +
+          '<button type="button" class="btn-mini" data-target="' + ansId + '">' + t.sec_wi_btn_show + '</button>' +
+          '<div class="wi-ans" id="' + ansId + '">' + aText + '</div>' +
+          '</div>';
+      });
+      container.innerHTML = html;
+      container.querySelectorAll('.btn-mini').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          const targetEl = document.getElementById(btn.getAttribute('data-target'));
+          if (!targetEl) return;
+          const isOpen = targetEl.style.display === 'block';
+          targetEl.style.display = isOpen ? 'none' : 'block';
+          btn.textContent = isOpen ? t.sec_wi_btn_show : t.sec_wi_btn_hide;
+        });
+      });
+    });
+  }
+
+  function applyStaticLang() {
+    const t = i18n[lang];
+    document.getElementById('hdr_title').innerHTML = t.hdr_title;
+    document.getElementById('hdr_sub').innerHTML = t.hdr_sub;
+    document.getElementById('lang_toggle_btn').innerHTML = t.lang_btn;
+    for (let i = 1; i <= 5; i++) {
+      document.getElementById('tab_btn_' + i).innerHTML = t.tabs[i - 1];
+    }
+
+    document.getElementById('t1_concept_card').innerHTML = t.t1_concept;
+    document.getElementById('t1_sim_title').innerHTML = t.t1_sim_title;
+    document.getElementById('t1_lbl_mode').innerHTML = t.t1_lbl_mode;
+    document.getElementById('t1_opt_rot').textContent = t.t1_opt_rot;
+    document.getElementById('t1_opt_fov').textContent = t.t1_opt_fov;
+    document.getElementById('t1_lbl_u').innerHTML = t.t1_lbl_u;
+    document.getElementById('t1_lbl_ang').innerHTML = t.t1_lbl_ang;
+
+    document.getElementById('t2_concept_card').innerHTML = t.t2_concept;
+    document.getElementById('t2_sim_title').innerHTML = t.t2_sim_title;
+    document.getElementById('t2_lbl_type').innerHTML = t.t2_lbl_type;
+    document.getElementById('t2_opt_concave').textContent = t.t2_opt_concave;
+    document.getElementById('t2_opt_convex').textContent = t.t2_opt_convex;
+    document.getElementById('t2_lbl_f').innerHTML = t.t2_lbl_f;
+    document.getElementById('t2_lbl_u').innerHTML = t.t2_lbl_u;
+
+    document.getElementById('t3_concept_card').innerHTML = t.t3_concept;
+    document.getElementById('t3_sim_title').innerHTML = t.t3_sim_title;
+    document.getElementById('t3_lbl_f').innerHTML = t.t3_lbl_f;
+    document.getElementById('t3_lbl_u').innerHTML = t.t3_lbl_u;
+    document.getElementById('t3_lbl_block').innerHTML = t.t3_lbl_block;
+    document.getElementById('t3_opt_none').textContent = t.t3_opt_none;
+    document.getElementById('t3_opt_top').textContent = t.t3_opt_top;
+
+    document.getElementById('t4_concept_card').innerHTML = t.t4_concept;
+    document.getElementById('t4_sim_title').innerHTML = t.t4_sim_title;
+    document.getElementById('t4_lbl_mode').innerHTML = t.t4_lbl_mode;
+    document.getElementById('t4_opt_div').textContent = t.t4_opt_div;
+    document.getElementById('t4_opt_myopia').textContent = t.t4_opt_myopia;
+    document.getElementById('t4_opt_hyper').textContent = t.t4_opt_hyper;
+    document.getElementById('t4_lbl_f').innerHTML = t.t4_lbl_f;
+    document.getElementById('t4_lbl_u').innerHTML = t.t4_lbl_u;
+
+    document.getElementById('t5_concept_card').innerHTML = t.t5_concept;
+    document.getElementById('t5_sim_title').innerHTML = t.t5_sim_title;
+    document.getElementById('t5_lbl_graph').innerHTML = t.t5_lbl_graph;
+    document.getElementById('t5_opt_inv').textContent = t.t5_opt_inv;
+    document.getElementById('t5_opt_vm').textContent = t.t5_opt_vm;
+    document.getElementById('t5_opt_um').textContent = t.t5_opt_um;
+    document.getElementById('t5_lbl_f').innerHTML = t.t5_lbl_f;
+    document.getElementById('t5_lbl_u').innerHTML = t.t5_lbl_u;
+
+    document.getElementById('drill_title').innerHTML = t.drill_title;
+    document.getElementById('drill_btn_show').innerHTML = t.drill_btn_show;
+    document.getElementById('drill_btn_next').innerHTML = t.drill_btn_next;
+    document.getElementById('footer_txt').innerHTML = t.footer_txt;
+    renderSectionWhatIfs();
+  }
+
+  function drawArrow(ctx, x1, y1, x2, y2, color, dashed) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = 2.5;
+    if (dashed) ctx.setLineDash([5, 4]);
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    const ang = Math.atan2(y2 - y1, x2 - x1);
+    const head = 8;
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - head * Math.cos(ang - Math.PI / 6), y2 - head * Math.sin(ang - Math.PI / 6));
+    ctx.lineTo(x2 - head * Math.cos(ang + Math.PI / 6), y2 - head * Math.sin(ang + Math.PI / 6));
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawRayArrowMid(ctx, x1, y1, x2, y2, color, dashed) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = 1.8;
+    if (dashed) ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+    if (!dashed) {
+      const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+      const ang = Math.atan2(y2 - y1, x2 - x1);
+      ctx.beginPath();
+      ctx.moveTo(mx, my);
+      ctx.lineTo(mx - 6 * Math.cos(ang - 0.45), my - 6 * Math.sin(ang - 0.45));
+      ctx.lineTo(mx - 6 * Math.cos(ang + 0.45), my - 6 * Math.sin(ang + 0.45));
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  // TAB 1: PLANE MIRROR SIMULATOR
+  function updateT1() {
+    const mode = document.getElementById('t1_mode').value;
+    const u = parseFloat(document.getElementById('t1_u').value);
+    const angVal = parseFloat(document.getElementById('t1_ang').value);
+
+    document.getElementById('t1_u_val').textContent = u.toFixed(1) + ' m';
+    const canvas = document.getElementById('t1_canvas');
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    if (mode === 'rot') {
+      document.getElementById('t1_ang_val').textContent = angVal + '°';
+      const rotRay = 2 * angVal;
+      document.getElementById('t1_out').innerHTML = lang === 'en'
+        ? '<div class="metric">Mirror Rotated by &theta; = ' + angVal + '&deg; &rArr; Reflected Ray Rotates by 2&theta; = ' + rotRay + '&deg;</div>' +
+          '<div>Object-to-Image Distance (u + v) = <b>' + (2 * u).toFixed(1) + ' m</b> (Virtual, Erect, Same Size)</div>'
+        : '<div class="metric">鏡面轉動 &theta; = ' + angVal + '&deg; &rArr; 反射光線轉動 2&theta; = ' + rotRay + '&deg;</div>' +
+          '<div>物體與像的總距離 (u + v) = <b>' + (2 * u).toFixed(1) + ' m</b>（虛像、正立、等大）</div>';
+
+      document.getElementById('t1_whatif').innerHTML = lang === 'en'
+        ? '<span class="whatif-title">What-If Analysis:</span>Rotating the mirror by <span class="kw">&theta; = ' + angVal + '&deg;</span> rotates the <span class="kw">normal</span> by <span class="kw">&theta;</span>. Since <span class="kw">angle of incidence = angle of reflection (i = r)</span>, both i and r change by &theta;, causing the <span class="kw">reflected ray</span> to turn through <span class="kw">2&theta; = ' + rotRay + '&deg;</span> <span class="past-ref">DSE 2014</span>.'
+        : '<span class="whatif-title">假設情境解析 (What-If Analysis)：</span>當鏡面轉動 <span class="kw">&theta; = ' + angVal + '&deg;</span> 時，<span class="kw">法線</span>亦轉動 <span class="kw">&theta;</span>。由於<span class="kw">入射角等於反射角 (i = r)</span>，入射角與反射角各改變 &theta;，故<span class="kw">反射光線</span>總共偏轉 <span class="kw">2&theta; = ' + rotRay + '&deg;</span> <span class="past-ref">DSE 2014</span>。';
+
+      const cx = 230, cy = 155, len = 95;
+      const rad = -angVal * Math.PI / 180;
+      // Original mirror horizontal
+      ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2; ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(cx - len, cy); ctx.lineTo(cx + len, cy); ctx.stroke();
+      ctx.setLineDash([]);
+      // Rotated mirror
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(cx - len * Math.cos(rad), cy - len * Math.sin(rad));
+      ctx.lineTo(cx + len * Math.cos(rad), cy + len * Math.sin(rad));
+      ctx.stroke();
+
+      // Normal
+      const nAng = -Math.PI / 2 + rad;
+      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 3]);
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + 115 * Math.cos(nAng), cy + 115 * Math.sin(nAng)); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Incident ray vertical from top
+      drawRayArrowMid(ctx, cx, 25, cx, cy, '#dc2626', false);
+      // Reflected ray at 2*angVal from vertical
+      const rAng = -Math.PI / 2 + 2 * rad;
+      drawRayArrowMid(ctx, cx, cy, cx + 130 * Math.cos(rAng), cy + 130 * Math.sin(rAng), '#0284c7', false);
+
+      ctx.fillStyle = '#0f172a'; ctx.font = '12px sans-serif';
+      ctx.fillText(lang === 'en' ? 'Incident Ray' : '入射線', cx - 72, 42);
+      ctx.fillStyle = '#0284c7';
+      ctx.fillText((lang === 'en' ? 'Reflected (2θ = ' : '反射線 (2θ = ') + rotRay + '°)', cx + 15, 45);
+      ctx.fillStyle = '#475569';
+      ctx.fillText(lang === 'en' ? 'Normal' : '法線', cx + 118 * Math.cos(nAng) - 18, cy + 118 * Math.sin(nAng) - 4);
+    } else {
+      const personH = 1.60;
+      const minMirrorH = personH / 2;
+      const actualMirrorH = Math.max(0.3, (angVal / 40) * 1.4);
+      document.getElementById('t1_ang_val').textContent = actualMirrorH.toFixed(2) + ' m';
+      const canSeeFull = actualMirrorH >= minMirrorH - 0.001;
+
+      document.getElementById('t1_out').innerHTML = lang === 'en'
+        ? '<div class="metric">Person Height = 1.60 m &rArr; Min Mirror Required = ' + minMirrorH.toFixed(2) + ' m (Current: ' + actualMirrorH.toFixed(2) + ' m)</div>' +
+          '<div>Status: <b style="color:' + (canSeeFull ? '#16a34a' : '#dc2626') + ';">' + (canSeeFull ? 'Full body visible at ANY distance u!' : 'Too short — feet or head cut off!') + '</b></div>'
+        : '<div class="metric">身高 = 1.60 m &rArr; 所需最小鏡高 = ' + minMirrorH.toFixed(2) + ' m（目前：' + actualMirrorH.toFixed(2) + ' m）</div>' +
+          '<div>狀態：<b style="color:' + (canSeeFull ? '#16a34a' : '#dc2626') + ';">' + (canSeeFull ? '在任何距離 u 均可看見全身！' : '鏡子太短 — 無法同時看見頭與腳！') + '</b></div>';
+
+      document.getElementById('t1_whatif').innerHTML = lang === 'en'
+        ? '<span class="whatif-title">What-If Analysis:</span>What if the person walks closer or farther (<span class="kw">u = ' + u.toFixed(1) + ' m</span>)? By similar triangles, the required mirror height stays <span class="kw">exactly half the person\'s height (0.80 m)</span>, completely <span class="kw">independent of distance u</span> <span class="past-ref">CEE 2004; DSE 2018</span>.'
+        : '<span class="whatif-title">假設情境解析 (What-If Analysis)：</span>假設觀察者走近或走遠（<span class="kw">u = ' + u.toFixed(1) + ' m</span>）？根據相似三角形原理，所需最小鏡長永遠等於<span class="kw">人身高度的一半 (0.80 m)</span>，與人站立的<span class="kw">距離 u 完全無關</span> <span class="past-ref">CEE 2004; DSE 2018</span>。';
+
+      const mx = 230;
+      const scaleX = 55;
+      const px = mx - u * scaleX;
+      const ix = mx + u * scaleX;
+      const headY = 45, eyeY = 58, footY = 175;
+      const pHeightPx = footY - headY;
+      const mHeightPx = (actualMirrorH / personH) * pHeightPx;
+      const mTop = (headY + eyeY) / 2;
+      const mBot = mTop + mHeightPx;
+
+      // Mirror
+      ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(mx, mTop); ctx.lineTo(mx, mBot); ctx.stroke();
+
+      // Person & Virtual Image
+      drawArrow(ctx, px, footY, px, headY, '#0f172a', false);
+      drawArrow(ctx, ix, footY, ix, headY, '#94a3b8', true);
+
+      // Rays from foot to mirror to eye
+      const hitBotY = (eyeY + footY) / 2;
+      const hitTopY = (eyeY + headY) / 2;
+      drawRayArrowMid(ctx, px, footY, mx, hitBotY, '#dc2626', false);
+      drawRayArrowMid(ctx, mx, hitBotY, px, eyeY, '#dc2626', false);
+      drawRayArrowMid(ctx, ix, footY, mx, hitBotY, '#dc2626', true);
+
+      drawRayArrowMid(ctx, px, headY, mx, hitTopY, '#16a34a', false);
+      drawRayArrowMid(ctx, mx, hitTopY, px, eyeY, '#16a34a', false);
+      drawRayArrowMid(ctx, ix, headY, mx, hitTopY, '#16a34a', true);
+
+      ctx.fillStyle = '#0f172a'; ctx.font = '12px sans-serif';
+      ctx.fillText(lang === 'en' ? 'Person (u)' : '觀察者 (u)', px - 24, 193);
+      ctx.fillText(lang === 'en' ? 'Virtual Image (v=u)' : '虛像 (v=u)', ix - 38, 193);
+      ctx.fillStyle = '#0284c7';
+      ctx.fillText(lang === 'en' ? 'Mirror' : '平面鏡', mx - 18, mTop - 8);
+    }
+  }
+
+  // TAB 2: CONCAVE & CONVEX MIRRORS
+  function updateT2() {
+    const type = document.getElementById('t2_type').value;
+    const fMag = parseFloat(document.getElementById('t2_f').value);
+    const u = parseFloat(document.getElementById('t2_u').value);
+    const f = (type === 'concave') ? fMag : -fMag;
+
+    document.getElementById('t2_f_val').textContent = fMag + ' cm';
+    document.getElementById('t2_u_val').textContent = u + ' cm';
+
+    const canvas = document.getElementById('t2_canvas');
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    const mx = 260, ay = 110, sc = 5.2;
+    // Principal axis
+    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(15, ay); ctx.lineTo(445, ay); ctx.stroke();
+
+    // Draw spherical mirror arc
+    ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3.5;
+    ctx.beginPath();
+    if (type === 'concave') {
+      ctx.arc(mx - 85, ay, 85, -0.68, 0.68);
+    } else {
+      ctx.arc(mx + 85, ay, 85, Math.PI - 0.68, Math.PI + 0.68);
+    }
+    ctx.stroke();
+
+    // Focus F and C markers
+    const fx = (type === 'concave') ? (mx - fMag * sc) : (mx + fMag * sc);
+    const cx = (type === 'concave') ? (mx - 2 * fMag * sc) : (mx + 2 * fMag * sc);
+    ctx.fillStyle = '#dc2626';
+    ctx.beginPath(); ctx.arc(fx, ay, 3.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillText('F', fx - 4, ay + 15);
+    ctx.fillStyle = '#475569';
+    ctx.beginPath(); ctx.arc(cx, ay, 3, 0, Math.PI * 2); ctx.fill();
+    ctx.fillText('C', cx - 4, ay + 15);
+
+    // Object arrow (always in front, left of mirror)
+    const ox = mx - u * sc;
+    const oh = 34;
+    drawArrow(ctx, ox, ay, ox, ay - oh, '#0f172a', false);
+    ctx.fillStyle = '#0f172a'; ctx.font = '12px sans-serif';
+    ctx.fillText('O', ox - 4, ay + 15);
+
+    if (Math.abs(u - f) < 0.05) {
+      document.getElementById('t2_out').innerHTML = lang === 'en'
+        ? '<div class="metric">Object at Principal Focus (u = f): Image at Infinity!</div><div>Reflected rays emerge as a <span class="kw">parallel beam</span> (used in car headlights/torches).</div>'
+        : '<div class="metric">物體位於主焦點 (u = f)：像在無限遠處！</div><div>反射光線形成<span class="kw">平行光束</span>（用於汽車頭燈／電筒）。</div>';
+      document.getElementById('t2_whatif').innerHTML = lang === 'en'
+        ? '<span class="whatif-title">What-If Analysis:</span>Placing a small bulb at <span class="kw">F</span> of a <span class="kw">concave mirror</span> produces a <span class="kw">parallel beam</span> of light that travels far without spreading <span class="past-ref">DSE 2016</span>.'
+        : '<span class="whatif-title">假設情境解析 (What-If Analysis)：</span>將小燈泡置於<span class="kw">凹面鏡的主焦點 F</span>，反射後會射出<span class="kw">平行光束</span>，可照亮遠方而不易發散 <span class="past-ref">DSE 2016</span>。';
+      drawRayArrowMid(ctx, ox, ay - oh, mx, ay - oh, '#dc2626', false);
+      drawRayArrowMid(ctx, mx, ay - oh, 40, ay - oh + (oh / (fMag * sc)) * (mx - 40), '#dc2626', false);
+      return;
+    }
+
+    const v = 1 / (1 / f - 1 / u);
+    const m = Math.abs(v / u);
+    const isReal = v > 0;
+    const ix = isReal ? (mx - v * sc) : (mx + Math.abs(v) * sc);
+    const ih = oh * (v / u); // positive if real (inverted downward), negative if virtual (erect upward)
+
+    // Ray 1: parallel to axis -> through/from F
+    drawRayArrowMid(ctx, ox, ay - oh, mx, ay - oh, '#dc2626', false);
+    if (type === 'concave') {
+      const slope1 = oh / (fMag * sc);
+      drawRayArrowMid(ctx, mx, ay - oh, 30, ay - oh + slope1 * (mx - 30), '#dc2626', false);
+      if (!isReal) drawRayArrowMid(ctx, mx, ay - oh, ix, ay + ih, '#dc2626', true);
+    } else {
+      const slope1 = oh / (fMag * sc);
+      drawRayArrowMid(ctx, mx, ay - oh, 30, ay - oh - slope1 * (mx - 30), '#dc2626', false);
+      drawRayArrowMid(ctx, fx, ay, mx, ay - oh, '#dc2626', true);
+    }
+
+    // Ray 2: toward pole P (mx, ay) -> reflects symmetrically
+    drawRayArrowMid(ctx, ox, ay - oh, mx, ay, '#0284c7', false);
+    const slope2 = oh / (u * sc);
+    drawRayArrowMid(ctx, mx, ay, 30, ay + slope2 * (mx - 30), '#0284c7', false);
+    if (!isReal) {
+      drawRayArrowMid(ctx, mx, ay, ix, ay + ih, '#0284c7', true);
+    }
+
+    // Draw image arrow
+    drawArrow(ctx, ix, ay, ix, ay + ih, isReal ? '#16a34a' : '#9333ea', !isReal);
+    ctx.fillStyle = isReal ? '#16a34a' : '#9333ea';
+    ctx.fillText('I', ix - 3, ay + (ih > 0 ? ih + 14 : ih - 6));
+
+    const natureEn = (isReal ? 'Real, Inverted' : 'Virtual, Erect') + ', ' + (m > 1.02 ? 'Magnified' : (m < 0.98 ? 'Diminished' : 'Same Size'));
+    const natureZh = (isReal ? '實像、倒立' : '虛像、正立') + '、' + (m > 1.02 ? '放大' : (m < 0.98 ? '縮小' : '等大'));
+
+    document.getElementById('t2_out').innerHTML = lang === 'en'
+      ? '<div class="metric">Image Distance v = ' + v.toFixed(1) + ' cm | Magnification m = ' + m.toFixed(2) + '&times;</div>' +
+        '<div>Nature: <span class="kw">' + natureEn + '</span></div>'
+      : '<div class="metric">像距 v = ' + v.toFixed(1) + ' cm | 放大率 m = ' + m.toFixed(2) + '&times;</div>' +
+        '<div>成像性質：<span class="kw">' + natureZh + '</span></div>';
+
+    if (lang === 'en') {
+      document.getElementById('t2_whatif').innerHTML = type === 'convex'
+        ? '<span class="whatif-title">What-If Analysis:</span>What if the object moves closer to a <span class="kw">convex mirror</span>? The image remains <span class="kw">virtual, erect, and diminished</span> behind the mirror, growing slightly larger as u decreases, while providing a <span class="kw">wider field of view</span> than a plane mirror <span class="past-ref">CEE 2007; DSE 2020</span>.'
+        : '<span class="whatif-title">What-If Analysis:</span>For a <span class="kw">concave mirror</span>, crossing <span class="kw">u = f</span> switches the image from <span class="kw">real &amp; inverted</span> (u &gt; f) to <span class="kw">virtual, erect &amp; magnified</span> (u &lt; f, cosmetic mirror) <span class="past-ref">CEE 2003; DSE 2016</span>.';
+    } else {
+      document.getElementById('t2_whatif').innerHTML = type === 'convex'
+        ? '<span class="whatif-title">假設情境解析 (What-If Analysis)：</span>假設物體移近<span class="kw">凸面鏡</span>？鏡後依然形成<span class="kw">正立、縮小、虛像</span>（隨 u 減小略為變大），且比同尺寸平面鏡擁有更<span class="kw">寬廣的視野</span> <span class="past-ref">CEE 2007; DSE 2020</span>。'
+        : '<span class="whatif-title">假設情境解析 (What-If Analysis)：</span>對<span class="kw">凹面鏡</span>而言，當物距跨越 <span class="kw">u = f</span> 時，影像會由<span class="kw">倒立實像</span>（u &gt; f）轉變為<span class="kw">正立放大虛像</span>（u &lt; f，化妝鏡原理） <span class="past-ref">CEE 2003; DSE 2016</span>。';
+    }
+  }
+
+  // TAB 3: CONVERGING LENS & HALF-LENS BLOCKING
+  function updateT3() {
+    const f = parseFloat(document.getElementById('t3_f').value);
+    const u = parseFloat(document.getElementById('t3_u').value);
+    const block = document.getElementById('t3_block').value;
+
+    document.getElementById('t3_f_val').textContent = f + ' cm';
+    document.getElementById('t3_u_val').textContent = u + ' cm';
+
+    const canvas = document.getElementById('t3_canvas');
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    const lx = 230, ay = 108, sc = 5.5;
+    // Principal axis
+    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(15, ay); ctx.lineTo(445, ay); ctx.stroke();
+
+    // Converging lens symbol
+    ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(lx, 24); ctx.lineTo(lx, 192); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(lx - 8, 32); ctx.lineTo(lx, 24); ctx.lineTo(lx + 8, 32); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(lx - 8, 184); ctx.lineTo(lx, 192); ctx.lineTo(lx + 8, 184); ctx.stroke();
+
+    // Opaque card if top blocked
+    if (block === 'top') {
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(lx - 6, 22, 12, ay - 22);
+      ctx.fillStyle = '#dc2626'; ctx.font = '11px sans-serif';
+      ctx.fillText(lang === 'en' ? 'Card' : '卡紙', lx + 10, 42);
+    }
+
+    // F and 2F markers
+    [-2, -1, 1, 2].forEach(k => {
+      const px = lx + k * f * sc;
+      if (px > 15 && px < 445) {
+        ctx.fillStyle = '#dc2626';
+        ctx.beginPath(); ctx.arc(px, ay, 3, 0, Math.PI * 2); ctx.fill();
+        ctx.fillText((Math.abs(k) === 2 ? '2F' : 'F'), px - 6, ay + 14);
+      }
+    });
+
+    const ox = lx - u * sc;
+    const oh = 34;
+    drawArrow(ctx, ox, ay, ox, ay - oh, '#0f172a', false);
+
+    if (Math.abs(u - f) < 0.05) {
+      document.getElementById('t3_out').innerHTML = lang === 'en'
+        ? '<div class="metric">Object at F (u = f): Parallel Refracted Rays (Image at Infinity)</div>'
+        : '<div class="metric">物體位於 F (u = f)：折射光線平行（像在無限遠處）</div>';
+      document.getElementById('t3_whatif').innerHTML = lang === 'en'
+        ? '<span class="whatif-title">What-If Analysis:</span>At <span class="kw">u = f</span>, refracted rays emerge parallel and <span class="kw">no sharp image</span> can be formed on a screen.'
+        : '<span class="whatif-title">假設情境解析 (What-If Analysis)：</span>當 <span class="kw">u = f</span> 時，折射光線平行射出，無法在屏幕上形成清晰影像。';
+      return;
+    }
+
+    const v = 1 / (1 / f - 1 / u);
+    const m = Math.abs(v / u);
+    const isReal = v > 0;
+    const ix = lx + v * sc;
+    const ih = oh * (v / u);
+
+    // Ray 1 (top edge - blocked if card present!)
+    if (block === 'none') {
+      drawRayArrowMid(ctx, ox, ay - oh, lx, ay - oh, '#dc2626', false);
+      if (isReal) {
+        drawRayArrowMid(ctx, lx, ay - oh, ix, ay + ih, '#dc2626', false);
+      } else {
+        drawRayArrowMid(ctx, lx, ay - oh, 435, ay - oh + ((oh) / (f * sc)) * (435 - lx), '#dc2626', false);
+        drawRayArrowMid(ctx, lx, ay - oh, ix, ay + ih, '#dc2626', true);
+      }
+    } else {
+      // Blocked ray stops at card
+      drawRayArrowMid(ctx, ox, ay - oh, lx - 6, ay - oh, '#94a3b8', true);
+      // Unblocked ray through lower half of lens!
+      const hitLowY = ay + 24;
+      drawRayArrowMid(ctx, ox, ay - oh, lx, hitLowY, '#16a34a', false);
+      if (isReal) {
+        drawRayArrowMid(ctx, lx, hitLowY, ix, ay + ih, '#16a34a', false);
+      } else {
+        const sLow = (hitLowY - (ay + ih)) / (lx - ix);
+        drawRayArrowMid(ctx, lx, hitLowY, 435, hitLowY + sLow * (435 - lx), '#16a34a', false);
+        drawRayArrowMid(ctx, lx, hitLowY, ix, ay + ih, '#16a34a', true);
+      }
+    }
+
+    // Ray 2 through optical centre C (always unblocked!)
+    drawRayArrowMid(ctx, ox, ay - oh, lx, ay, '#0284c7', false);
+    if (isReal) {
+      drawRayArrowMid(ctx, lx, ay, ix, ay + ih, '#0284c7', false);
+    } else {
+      const s2 = oh / (u * sc);
+      drawRayArrowMid(ctx, lx, ay, 435, ay + s2 * (435 - lx), '#0284c7', false);
+      drawRayArrowMid(ctx, lx, ay, ix, ay + ih, '#0284c7', true);
+    }
+
+    drawArrow(ctx, ix, ay, ix, ay + ih, isReal ? '#16a34a' : '#9333ea', !isReal);
+
+    const natureEn = (isReal ? 'Real, Inverted' : 'Virtual, Erect') + ', ' + (m > 1.02 ? 'Magnified' : (m < 0.98 ? 'Diminished' : 'Same Size'));
+    const natureZh = (isReal ? '實像、倒立' : '虛像、正立') + '、' + (m > 1.02 ? '放大' : (m < 0.98 ? '縮小' : '等大'));
+
+    document.getElementById('t3_out').innerHTML = lang === 'en'
+      ? '<div class="metric">Image Distance v = ' + v.toFixed(1) + ' cm | m = ' + m.toFixed(2) + '&times; | Brightness: ' + (block === 'top' ? '<span style="color:#dc2626;">50% (Dimmer)</span>' : '100%') + '</div>' +
+        '<div>Image: <span class="kw">COMPLETE ' + natureEn + '</span></div>'
+      : '<div class="metric">像距 v = ' + v.toFixed(1) + ' cm | 放大率 m = ' + m.toFixed(2) + '&times; | 影像亮度：' + (block === 'top' ? '<span style="color:#dc2626;">50%（變暗）</span>' : '100%') + '</div>' +
+        '<div>成像結果：<span class="kw">完整無缺的' + natureZh + '</span></div>';
+
+    if (lang === 'en') {
+      document.getElementById('t3_whatif').innerHTML = block === 'top'
+        ? '<span class="whatif-title">What-If Trap Explanation:</span>Even with the top half blocked, a <span class="kw">complete image</span> is still formed at the <span class="kw">same position (v = ' + v.toFixed(1) + ' cm) and size</span>! Rays from <span class="kw">every point of the object</span> still pass through the <span class="kw">lower uncovered half</span> (green ray), but <span class="kw">less light energy passes through</span>, so the image is <span class="kw">dimmer</span> <span class="past-ref">CEE 2002; DSE 2015, 2023</span>.'
+        : '<span class="whatif-title">What-If Analysis:</span>Try selecting <b>Top Half Covered</b> above! Also note: if <span class="kw">u + v &lt; 4f</span> (min ' + (4 * f) + ' cm), no real image can ever be captured on a screen <span class="past-ref">DSE 2019</span>.';
+    } else {
+      document.getElementById('t3_whatif').innerHTML = block === 'top'
+        ? '<span class="whatif-title">假設陷阱題解析：</span>即使遮蓋上半部透鏡，屏幕上仍形成<span class="kw">完整的影像</span>，且<span class="kw">位置 (v = ' + v.toFixed(1) + ' cm) 與大小完全不變</span>！因為<span class="kw">物體每一點的光線</span>仍可穿過<span class="kw">下半部未遮蓋的透鏡</span>（綠線），但由於<span class="kw">透光面積減半</span>，影像會<span class="kw">變暗 (dimmer)</span> <span class="past-ref">CEE 2002; DSE 2015, 2023</span>。'
+        : '<span class="whatif-title">假設情境解析 (What-If Analysis)：</span>試在上方選擇<b>「遮蓋上半部透鏡」</b>觀察！另留意若物體與屏幕距離小於 <span class="kw">4f = ' + (4 * f) + ' cm</span>，則無法在屏幕上形成實像 <span class="past-ref">DSE 2019</span>。';
+    }
+  }
+
+  // TAB 4: DIVERGING LENS & EYE DEFECTS
+  function updateT4() {
+    const mode = document.getElementById('t4_mode').value;
+    const fMag = parseFloat(document.getElementById('t4_f').value);
+    const sliderVal = parseFloat(document.getElementById('t4_u').value);
+
+    const canvas = document.getElementById('t4_canvas');
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    if (mode === 'div') {
+      const u = Math.max(4, Math.round((sliderVal / 100) * 32) + 4);
+      document.getElementById('t4_f_val').textContent = '−' + fMag + ' cm';
+      document.getElementById('t4_u_val').textContent = u + ' cm';
+
+      const f = -fMag;
+      const v = 1 / (1 / f - 1 / u); // negative
+      const m = Math.abs(v / u);
+
+      const lx = 260, ay = 108, sc = 5.5;
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(15, ay); ctx.lineTo(445, ay); ctx.stroke();
+
+      // Diverging lens symbol (inward arrows)
+      ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(lx, 24); ctx.lineTo(lx, 192); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(lx - 8, 24); ctx.lineTo(lx, 32); ctx.lineTo(lx + 8, 24); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(lx - 8, 192); ctx.lineTo(lx, 184); ctx.lineTo(lx + 8, 192); ctx.stroke();
+
+      const fx = lx - fMag * sc;
+      ctx.fillStyle = '#dc2626';
+      ctx.beginPath(); ctx.arc(fx, ay, 3.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillText('F', fx - 4, ay + 15);
+
+      const ox = lx - u * sc, oh = 36;
+      const ix = lx + v * sc, ih = oh * m;
+
+      drawArrow(ctx, ox, ay, ox, ay - oh, '#0f172a', false);
+      drawArrow(ctx, ix, ay, ix, ay - ih, '#9333ea', true);
+
+      // Ray 1 parallel -> diverges from F
+      drawRayArrowMid(ctx, ox, ay - oh, lx, ay - oh, '#dc2626', false);
+      const s1 = oh / (fMag * sc);
+      drawRayArrowMid(ctx, lx, ay - oh, 435, ay - oh - s1 * (435 - lx), '#dc2626', false);
+      drawRayArrowMid(ctx, fx, ay, lx, ay - oh, '#dc2626', true);
+
+      // Ray 2 through optical centre
+      drawRayArrowMid(ctx, ox, ay - oh, lx, ay, '#0284c7', false);
+      const s2 = oh / (u * sc);
+      drawRayArrowMid(ctx, lx, ay, 435, ay + s2 * (435 - lx), '#0284c7', false);
+
+      document.getElementById('t4_out').innerHTML = lang === 'en'
+        ? '<div class="metric">Image Distance v = ' + v.toFixed(1) + ' cm (Same Side) | Magnification m = ' + m.toFixed(2) + '&times;</div>' +
+          '<div>Always <span class="kw">Virtual, Erect, and Diminished</span> (located between lens and F)</div>'
+        : '<div class="metric">像距 v = ' + v.toFixed(1) + ' cm（物體同側） | 放大率 m = ' + m.toFixed(2) + '&times;</div>' +
+          '<div>永遠形成<span class="kw">正立、縮小、虛像</span>（位於透鏡與 F 之間）</div>';
+
+      document.getElementById('t4_whatif').innerHTML = lang === 'en'
+        ? '<span class="whatif-title">What-If Analysis:</span>Even if you move the object very close (<span class="kw">u &lt; |f|</span>) to a <span class="kw">diverging lens</span>, it NEVER magnifies—unlike a converging lens, it always produces a <span class="kw">diminished erect virtual image</span> <span class="past-ref">DSE 2013, 2022</span>.'
+        : '<span class="whatif-title">假設情境解析 (What-If Analysis)：</span>即使將物體移至極近處（<span class="kw">u &lt; |f|</span>），<span class="kw">發散透鏡</span>也絕不會放大物體——與會聚透鏡不同，它永遠產生<span class="kw">正立縮小虛像</span> <span class="past-ref">DSE 2013, 2022</span>。';
+    } else {
+      const isMyopia = (mode === 'myopia');
+      document.getElementById('t4_f_val').textContent = (isMyopia ? '−' : '+') + fMag + ' cm';
+      document.getElementById('t4_u_val').textContent = sliderVal + '% ' + (lang === 'en' ? 'Corrected' : '矯正程度');
+
+      const eyeX = 330, eyeY = 108, rx = 68, ry = 46;
+      const lensX = 215;
+
+      // Eyeball outline
+      ctx.strokeStyle = '#334155'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.ellipse(eyeX, eyeY, rx, ry, 0, 0, Math.PI * 2); ctx.stroke();
+      // Eye lens
+      ctx.fillStyle = '#bae6fd'; ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(eyeX - rx + 12, eyeY, 8, 24, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      // Retina highlight
+      const retX = eyeX + rx;
+      ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(eyeX, eyeY, rx, -0.45, 0.45); ctx.stroke();
+
+      // Corrective spectacles lens if slider > 0
+      if (sliderVal > 0) {
+        ctx.strokeStyle = isMyopia ? '#9333ea' : '#16a34a'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(lensX, eyeY - 36); ctx.lineTo(lensX, eyeY + 36); ctx.stroke();
+      }
+
+      const corr = sliderVal / 100;
+      const elX = eyeX - rx + 12;
+      if (isMyopia) {
+        // Distant parallel rays
+        const focusX = (retX - 38) + corr * 38;
+        drawRayArrowMid(ctx, 25, eyeY - 18, sliderVal > 0 ? lensX : elX, eyeY - 18, '#dc2626', false);
+        drawRayArrowMid(ctx, 25, eyeY + 18, sliderVal > 0 ? lensX : elX, eyeY + 18, '#dc2626', false);
+        if (sliderVal > 0) {
+          const midY = 18 + corr * 6;
+          drawRayArrowMid(ctx, lensX, eyeY - 18, elX, eyeY - midY, '#dc2626', false);
+          drawRayArrowMid(ctx, lensX, eyeY + 18, elX, eyeY + midY, '#dc2626', false);
+          drawRayArrowMid(ctx, elX, eyeY - midY, focusX, eyeY, '#dc2626', false);
+          drawRayArrowMid(ctx, elX, eyeY + midY, focusX, eyeY, '#dc2626', false);
+        } else {
+          drawRayArrowMid(ctx, elX, eyeY - 18, focusX, eyeY, '#dc2626', false);
+          drawRayArrowMid(ctx, elX, eyeY + 18, focusX, eyeY, '#dc2626', false);
+        }
+        document.getElementById('t4_out').innerHTML = lang === 'en'
+          ? '<div class="metric">Myopia (Short-Sightedness): ' + (corr === 1 ? '<span style="color:#16a34a;">Focused Sharp on Retina!</span>' : '<span style="color:#dc2626;">Focuses IN FRONT of Retina!</span>') + '</div>' +
+            '<div>Correction: <span class="kw">Diverging (Concave) Lens</span> (P = ' + (-100 / fMag).toFixed(1) + ' D)</div>'
+          : '<div class="metric">近視眼：' + (corr === 1 ? '<span style="color:#16a34a;">清晰聚焦於視網膜上！</span>' : '<span style="color:#dc2626;">光線聚焦在視網膜前方！</span>') + '</div>' +
+            '<div>矯正鏡片：<span class="kw">發散透鏡（凹透鏡）</span>（光焦度 P = ' + (-100 / fMag).toFixed(1) + ' D）</div>';
+        document.getElementById('t4_whatif').innerHTML = lang === 'en'
+          ? '<span class="whatif-title">What-If Analysis:</span>Slide correction to 100%: the <span class="kw">diverging lens</span> spreads parallel rays from a distant object so they appear to come from the eye\'s <span class="kw">far point</span>, shifting the focus backward onto the <span class="kw">retina</span> <span class="past-ref">CEE 2005; DSE 2019</span>.'
+          : '<span class="whatif-title">假設情境解析 (What-If Analysis)：</span>將矯正度數推至 100%：<span class="kw">發散透鏡</span>把遠處物體的平行光線發散，使其看似來自近視眼的<span class="kw">遠點</span>，從而將焦點向後移回<span class="kw">視網膜</span>上 <span class="past-ref">CEE 2005; DSE 2019</span>。';
+      } else {
+        // Near object point source
+        const nearX = 75;
+        const focusX = (retX + 36) - corr * 36;
+        drawRayArrowMid(ctx, nearX, eyeY, sliderVal > 0 ? lensX : elX, eyeY - 18, '#0284c7', false);
+        drawRayArrowMid(ctx, nearX, eyeY, sliderVal > 0 ? lensX : elX, eyeY + 18, '#0284c7', false);
+        if (sliderVal > 0) {
+          const midY = 18 - corr * 5;
+          drawRayArrowMid(ctx, lensX, eyeY - 18, elX, eyeY - midY, '#0284c7', false);
+          drawRayArrowMid(ctx, lensX, eyeY + 18, elX, eyeY + midY, '#0284c7', false);
+          drawRayArrowMid(ctx, elX, eyeY - midY, focusX, eyeY, '#0284c7', false);
+          drawRayArrowMid(ctx, elX, eyeY + midY, focusX, eyeY, '#0284c7', false);
+        } else {
+          drawRayArrowMid(ctx, elX, eyeY - 18, focusX, eyeY, '#0284c7', false);
+          drawRayArrowMid(ctx, elX, eyeY + 18, focusX, eyeY, '#0284c7', false);
+        }
+        document.getElementById('t4_out').innerHTML = lang === 'en'
+          ? '<div class="metric">Hypermetropia (Long-Sightedness): ' + (corr === 1 ? '<span style="color:#16a34a;">Focused Sharp on Retina!</span>' : '<span style="color:#dc2626;">Focuses BEHIND Retina!</span>') + '</div>' +
+            '<div>Correction: <span class="kw">Converging (Convex) Lens</span> (P = +' + (100 / fMag).toFixed(1) + ' D)</div>'
+          : '<div class="metric">遠視眼：' + (corr === 1 ? '<span style="color:#16a34a;">清晰聚焦於視網膜上！</span>' : '<span style="color:#dc2626;">光線聚焦在視網膜後方！</span>') + '</div>' +
+            '<div>矯正鏡片：<span class="kw">會聚透鏡（凸透鏡）</span>（光焦度 P = +' + (100 / fMag).toFixed(1) + ' D）</div>';
+        document.getElementById('t4_whatif').innerHTML = lang === 'en'
+          ? '<span class="whatif-title">What-If Analysis:</span>Slide correction to 100%: the <span class="kw">converging lens</span> adds converging power so rays from a near object appear to come from the eye\'s <span class="kw">near point</span>, bringing the focus forward onto the <span class="kw">retina</span> <span class="past-ref">DSE 2017</span>.'
+          : '<span class="whatif-title">假設情境解析 (What-If Analysis)：</span>將矯正度數推至 100%：<span class="kw">會聚透鏡</span>提供額外會聚能力，使近處物體的光線看似來自遠視眼的<span class="kw">近點</span>，將焦點向前拉回<span class="kw">視網膜</span>上 <span class="past-ref">DSE 2017</span>。';
+      }
+    }
+  }
+
+  // TAB 5: LENS FORMULA & EXAM GRAPHS
+  function updateT5() {
+    const gtype = document.getElementById('t5_graph').value;
+    const f = parseFloat(document.getElementById('t5_f').value);
+    let u = parseFloat(document.getElementById('t5_u').value);
+    if (Math.abs(u - f) < 0.2) u = f + 1;
+
+    document.getElementById('t5_f_val').textContent = f.toFixed(1) + ' cm';
+    document.getElementById('t5_u_val').textContent = u.toFixed(1) + ' cm';
+
+    const v = 1 / (1 / f - 1 / u);
+    const m = Math.abs(v / u);
+
+    document.getElementById('t5_out').innerHTML = lang === 'en'
+      ? '<div class="metric">v = ' + v.toFixed(2) + ' cm (' + (v > 0 ? 'Real, v &gt; 0' : 'Virtual, v &lt; 0') + ') | m = ' + m.toFixed(2) + ' | 1/m = ' + (1 / m).toFixed(2) + '</div>' +
+        '<div>1/u = ' + (1 / u).toFixed(3) + ' cm<sup>&minus;1</sup> &nbsp;|&nbsp; 1/v = ' + (1 / v).toFixed(3) + ' cm<sup>&minus;1</sup> &nbsp;|&nbsp; 1/f = ' + (1 / f).toFixed(3) + ' cm<sup>&minus;1</sup></div>'
+      : '<div class="metric">像距 v = ' + v.toFixed(2) + ' cm（' + (v > 0 ? '實像，v &gt; 0' : '虛像，v &lt; 0') + '） | m = ' + m.toFixed(2) + ' | 1/m = ' + (1 / m).toFixed(2) + '</div>' +
+        '<div>1/u = ' + (1 / u).toFixed(3) + ' cm<sup>&minus;1</sup> &nbsp;|&nbsp; 1/v = ' + (1 / v).toFixed(3) + ' cm<sup>&minus;1</sup> &nbsp;|&nbsp; 1/f = ' + (1 / f).toFixed(3) + ' cm<sup>&minus;1</sup></div>';
+
+    const canvas = document.getElementById('t5_canvas');
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Axes
+    const ox = 55, oy = 170, w = 370, h = 145;
+    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(ox, 18); ctx.lineTo(ox, oy); ctx.lineTo(ox + w, oy); ctx.stroke();
+
+    ctx.fillStyle = '#0f172a'; ctx.font = '12px sans-serif';
+    if (gtype === 'inv') {
+      const invF = 1 / f;
+      const maxAxis = 0.25;
+      const pxF = (invF / maxAxis) * 280;
+      const pyF = (invF / maxAxis) * 125;
+
+      ctx.fillText('1/v (cm⁻¹)', 8, 24);
+      ctx.fillText('1/u (cm⁻¹)', ox + w - 55, oy + 22);
+
+      // Line from (0, 1/f) to (1/f, 0)
+      ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(ox, oy - pyF);
+      ctx.lineTo(ox + pxF, oy);
+      ctx.stroke();
+
+      ctx.fillStyle = '#dc2626';
+      ctx.fillText('1/f = ' + invF.toFixed(3), ox + 6, oy - pyF - 5);
+      ctx.fillText('1/f = ' + invF.toFixed(3), ox + pxF - 20, oy + 16);
+
+      // Plot current point if real
+      if (v > 0 && (1 / u) <= maxAxis && (1 / v) <= maxAxis) {
+        const cx = ox + ((1 / u) / maxAxis) * 280;
+        const cy = oy - ((1 / v) / maxAxis) * 125;
+        ctx.fillStyle = '#dc2626';
+        ctx.beginPath(); ctx.arc(cx, cy, 5, 0, Math.PI * 2); ctx.fill();
+      }
+
+      document.getElementById('t5_whatif').innerHTML = lang === 'en'
+        ? '<span class="whatif-title">What-If Graph Analysis:</span>What if you replace the lens with a <span class="kw">thicker converging lens (smaller f)</span>? Then <span class="kw">1/f increases</span>, shifting the straight line <span class="kw">parallel and outward</span> (higher x- and y-intercepts), while the <span class="kw">slope remains &minus;1</span> <span class="past-ref">CEE 2004; DSE 2016</span>.'
+        : '<span class="whatif-title">假設情境與圖像解析：</span>假設換上一塊<span class="kw">較厚的會聚透鏡（焦距 f 較小）</span>？則 <span class="kw">1/f 增大</span>，直線會<span class="kw">平行向外平移</span>（x 截距與 y 截距同時增大），但<span class="kw">斜率仍維持 &minus;1 不變</span> <span class="past-ref">CEE 2004; DSE 2016</span>。';
+    } else if (gtype === 'vm') {
+      const maxX = 4.0, maxY = 100;
+      const yInt = (f / maxY) * h;
+      const yEnd = ((f * maxX + f) / maxY) * h;
+
+      ctx.fillText('v (cm)', 12, 24);
+      ctx.fillText('m', ox + w - 18, oy + 20);
+
+      ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(ox, oy - yInt);
+      ctx.lineTo(ox + 320, oy - Math.min(h, yEnd));
+      ctx.stroke();
+
+      ctx.fillStyle = '#dc2626';
+      ctx.fillText('y-int = f = ' + f.toFixed(0) + ' cm', ox + 8, oy - yInt - 6);
+
+      if (v > 0 && m <= maxX && v <= maxY) {
+        const cx = ox + (m / maxX) * 320;
+        const cy = oy - (v / maxY) * h;
+        ctx.beginPath(); ctx.arc(cx, cy, 5, 0, Math.PI * 2); ctx.fill();
+      }
+
+      document.getElementById('t5_whatif').innerHTML = lang === 'en'
+        ? '<span class="whatif-title">What-If Graph Analysis:</span>In a <span class="kw">v against m</span> graph (<span class="kw">v = f&middot;m + f</span>), BOTH the <span class="kw">slope</span> and the <span class="kw">vertical intercept</span> equal the <span class="kw">focal length f (' + f.toFixed(0) + ' cm)</span>! Increasing f makes the line steeper and raises its y-intercept <span class="past-ref">DSE 2018, 2024</span>.'
+        : '<span class="whatif-title">假設情境與圖像解析：</span>在 <span class="kw">v 對 m</span> 圖像（<span class="kw">v = f&middot;m + f</span>）中，<span class="kw">斜率</span>與<span class="kw">縱軸截距</span>均等於<span class="kw">焦距 f (' + f.toFixed(0) + ' cm)</span>！若焦距 f 增大，直線斜率變大且 y 截距上升 <span class="past-ref">DSE 2018, 2024</span>。';
+    } else {
+      const maxX = 4.0, maxY = 100;
+      const yInt = (f / maxY) * h;
+      const yEnd = ((f * maxX + f) / maxY) * h;
+
+      ctx.fillText('u (cm)', 12, 24);
+      ctx.fillText('1/m', ox + w - 26, oy + 20);
+
+      ctx.strokeStyle = '#16a34a'; ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(ox, oy - yInt);
+      ctx.lineTo(ox + 320, oy - Math.min(h, yEnd));
+      ctx.stroke();
+
+      ctx.fillStyle = '#dc2626';
+      ctx.fillText('y-int = f = ' + f.toFixed(0) + ' cm', ox + 8, oy - yInt - 6);
+
+      if (v > 0 && (1 / m) <= maxX && u <= maxY) {
+        const cx = ox + ((1 / m) / maxX) * 320;
+        const cy = oy - (u / maxY) * h;
+        ctx.beginPath(); ctx.arc(cx, cy, 5, 0, Math.PI * 2); ctx.fill();
+      }
+
+      document.getElementById('t5_whatif').innerHTML = lang === 'en'
+        ? '<span class="whatif-title">What-If Graph Analysis:</span>In a <span class="kw">u against 1/m</span> graph (<span class="kw">u = f&middot;(1/m) + f</span>), BOTH the <span class="kw">slope</span> and the <span class="kw">vertical intercept</span> equal <span class="kw">f (' + f.toFixed(0) + ' cm)</span>! Beware of mixing up <span class="kw">m</span> and <span class="kw">1/m</span> on the horizontal axis <span class="past-ref">CEE 2009; DSE 2021</span>.'
+        : '<span class="whatif-title">假設情境與圖像解析：</span>在 <span class="kw">u 對 1/m</span> 圖像（<span class="kw">u = f&middot;(1/m) + f</span>）中，<span class="kw">斜率</span>與<span class="kw">縱軸截距</span>同樣等於 <span class="kw">f (' + f.toFixed(0) + ' cm)</span>！考試時切勿混淆橫軸是 <span class="kw">m</span> 還是 <span class="kw">1/m</span> <span class="past-ref">CEE 2009; DSE 2021</span>。';
+    }
+  }
+
+  // 15 PAST-PAPER WHAT-IF DRILLS (2000–2026)
+  const drills = [
+    {
+      q_en: 'What if you cover the <span class="kw">upper half of a converging lens</span> with an <span class="kw">opaque card</span> while projecting a sharp <span class="kw">real image</span> on a screen? What happens to the image?',
+      a_en: 'The <span class="kw">complete image</span> is still formed at the <span class="kw">same position and size</span>, because light rays from <span class="kw">every point of the object</span> still pass through the <span class="kw">uncovered lower half</span> of the lens. However, the image becomes <span class="kw">dimmer (less bright)</span> as less light energy passes through <span class="past-ref">CEE 2002; DSE 2015, 2023</span>.',
+      q_zh: '假設在屏幕上投射出清晰<span class="kw">實像</span>時，用<span class="kw">不透明卡紙遮蓋會聚透鏡的上半部</span>，屏幕上的影像會有何變化？',
+      a_zh: '屏幕上仍會形成<span class="kw">完整的影像</span>，且<span class="kw">位置與大小完全不變</span>，因為<span class="kw">物體每一點發出的光線</span>仍可穿過<span class="kw">未被遮擋的下半部透鏡</span>；但由於透過的光能量減少，影像會<span class="kw">變暗 (dimmer)</span> <span class="past-ref">CEE 2002; DSE 2015, 2023</span>。'
+    },
+    {
+      q_en: 'What if a <span class="kw">plane mirror</span> is rotated clockwise through an angle of <span class="kw">12&deg;</span> while the <span class="kw">incident ray</span> remains fixed? Through what angle does the <span class="kw">reflected ray</span> rotate?',
+      a_en: 'The <span class="kw">reflected ray</span> rotates clockwise through <span class="kw">24&deg; (2&theta;)</span>! Rotating the mirror by &theta; rotates the <span class="kw">normal</span> by &theta;, changing both the <span class="kw">angle of incidence</span> and <span class="kw">angle of reflection</span> by &theta; <span class="past-ref">DSE 2014, 2021</span>.',
+      q_zh: '假設<span class="kw">入射光線</span>保持固定，將<span class="kw">平面鏡</span>順時針轉動 <span class="kw">12&deg;</span>，則<span class="kw">反射光線</span>會轉動多少度？',
+      a_zh: '<span class="kw">反射光線</span>會順時針轉動 <span class="kw">24&deg; (2&theta;)</span>！鏡面轉動 &theta; 時，<span class="kw">法線</span>亦轉動 &theta;，使<span class="kw">入射角</span>與<span class="kw">反射角</span>各改變 &theta; <span class="past-ref">DSE 2014, 2021</span>。'
+    },
+    {
+      q_en: 'What if an object moves towards a <span class="kw">plane mirror</span> at <span class="kw">speed v</span> while the mirror also moves towards the object at <span class="kw">speed u</span>? What is the <span class="kw">speed of the image</span> relative to the ground?',
+      a_en: 'The image moves towards the object at <span class="kw">2u + v</span>! Relative to the mirror, the object approaches at <span class="kw">u + v</span>, so the <span class="kw">virtual image</span> also approaches the mirror at <span class="kw">u + v</span>, giving <span class="kw">u + (u + v) = 2u + v</span> relative to the ground <span class="past-ref">DSE 2021</span>.',
+      q_zh: '假設物體以<span class="kw">速率 v</span> 移向<span class="kw">平面鏡</span>，同時平面鏡亦以<span class="kw">速率 u</span> 移向物體，則<span class="kw">像相對於地面的移動速率</span>是多少？',
+      a_zh: '像以速率 <span class="kw">2u + v</span> 移向物體！相對於鏡面，物體與虛像均以 <span class="kw">u + v</span> 靠近鏡面，加上鏡面本身移動速率 <span class="kw">u</span>，故相對於地面為 <span class="kw">2u + v</span> <span class="past-ref">DSE 2021</span>。'
+    },
+    {
+      q_en: 'What if a <span class="kw">concave mirror</span> of focal length <span class="kw">f</span> is completely submerged in water (<span class="kw">n = 1.33</span>)? Does its <span class="kw">focal length</span> change?',
+      a_en: '<span class="kw">No!</span> Reflection obeys <span class="kw">i = r</span> independently of the <span class="kw">refractive index</span> of the medium, so <span class="kw">f = R/2 remains unchanged</span> <span class="past-ref">CEE 2006; DSE 2017</span>.',
+      q_zh: '假設將一塊焦距為 <span class="kw">f</span> 的<span class="kw">凹面鏡</span>完全浸入水中（<span class="kw">n = 1.33</span>），它的<span class="kw">焦距</span>會否改變？',
+      a_zh: '<span class="kw">不會！</span>反射定律 <span class="kw">i = r</span> 與介質的<span class="kw">折射率無關</span>，因此 <span class="kw">f = R/2 保持不變</span> <span class="past-ref">CEE 2006; DSE 2017</span>。'
+    },
+    {
+      q_en: 'What if a thin <span class="kw">converging glass lens</span> (<span class="kw">n = 1.5</span>) is immersed in a liquid with <span class="kw">n = 1.6</span>? Does it still <span class="kw">converge</span> parallel light rays?',
+      a_en: '<span class="kw">No!</span> Since glass is <span class="kw">optically less dense</span> than the liquid, rays bend <span class="kw">away from the normal</span> entering the lens and <span class="kw">diverge</span>, making it act as a <span class="kw">diverging lens</span> <span class="past-ref">CEE 2010; DSE 2020</span>.',
+      q_zh: '假設將一塊<span class="kw">會聚玻璃透鏡</span>（<span class="kw">n = 1.5</span>）浸入 <span class="kw">n = 1.6</span> 的液體中，它是否仍能<span class="kw">會聚</span>平行光線？',
+      a_zh: '<span class="kw">不會！</span>由於玻璃變成相對<span class="kw">光疏介質</span>，光線進入透鏡時<span class="kw">偏離法線</span>折射並向外<span class="kw">發散</span>，使其變成<span class="kw">發散透鏡</span> <span class="past-ref">CEE 2010; DSE 2020</span>。'
+    },
+    {
+      q_en: 'What if an illuminated object and a screen are fixed <span class="kw">36 cm apart</span>, and a <span class="kw">converging lens</span> of focal length <span class="kw">f = 10 cm</span> is moved between them? Can a <span class="kw">sharp real image</span> be formed?',
+      a_en: '<span class="kw">No!</span> For a converging lens to form a real image on a screen, the <span class="kw">minimum object-to-screen distance is 4f = 40 cm</span>. Since <span class="kw">36 cm &lt; 40 cm</span>, no sharp image can be formed anywhere <span class="past-ref">CEE 2006; DSE 2019</span>.',
+      q_zh: '假設發光物體與屏幕固定相距 <span class="kw">36 cm</span>，將一塊焦距 <span class="kw">f = 10 cm</span> 的<span class="kw">會聚透鏡</span>在兩者之間移動，能否在屏幕上形成<span class="kw">清晰實像</span>？',
+      a_zh: '<span class="kw">不能！</span>會聚透鏡在屏幕上形成實像所需的<span class="kw">最短物屏距離為 4f = 40 cm</span>。由於 <span class="kw">36 cm &lt; 40 cm</span>，無論透鏡放在何處均無法形成清晰實像 <span class="past-ref">CEE 2006; DSE 2019</span>。'
+    },
+    {
+      q_en: 'What if <span class="kw">white light</span> passes through a <span class="kw">converging lens</span>? Which color has the <span class="kw">shorter focal length</span>: <span class="kw">red</span> or <span class="kw">violet</span>?',
+      a_en: '<span class="kw">Violet light</span> has the <span class="kw">shorter focal length</span> because glass has a <span class="kw">higher refractive index for violet light</span> than for red light, bending violet rays more strongly toward the principal axis <span class="past-ref">CEE 2004; DSE 2018</span>.',
+      q_zh: '假設<span class="kw">白光</span>穿過<span class="kw">會聚透鏡</span>，<span class="kw">紅光</span>與<span class="kw">紫光</span>之中哪一種的<span class="kw">焦距較短</span>？',
+      a_zh: '<span class="kw">紫光的焦距較短</span>，因為玻璃對<span class="kw">紫光的折射率高於紅光</span>，使紫光向主軸偏折得更厲害 <span class="past-ref">CEE 2004; DSE 2018</span>。'
+    },
+    {
+      q_en: 'What if a <span class="kw">short-sighted (myopic) student</span> takes off their glasses and brings a book <span class="kw">closer to their eyes</span>? Why can they read clearly without glasses?',
+      a_en: 'A <span class="kw">short-sighted eye</span> has <span class="kw">excessive converging power</span>; rays from a <span class="kw">nearby object diverge more strongly</span>, allowing the eye lens to focus them sharply <span class="kw">onto the retina</span> without needing diverging glasses <span class="past-ref">CEE 2005; DSE 2019</span>.',
+      q_zh: '假設一名患<span class="kw">近視</span>的學生摘下眼鏡並將書本<span class="kw">移近眼睛</span>，為何他無需眼鏡也能清晰閱讀？',
+      a_zh: '<span class="kw">近視眼</span>的<span class="kw">會聚能力過強</span>，而來自<span class="kw">近處物體的光線發散程度較大</span>，使晶狀體無需發散鏡片也能將光線剛好聚焦在<span class="kw">視網膜上</span> <span class="past-ref">CEE 2005; DSE 2019</span>。'
+    },
+    {
+      q_en: 'What if you plot <span class="kw">v against linear magnification m</span> for a converging lens and obtain a straight line with <span class="kw">slope = 12 cm</span>? What is the <span class="kw">vertical intercept</span> of this line?',
+      a_en: 'From <span class="kw">v = f&middot;m + f</span>, both the <span class="kw">slope</span> and the <span class="kw">vertical intercept</span> equal the <span class="kw">focal length f = 12 cm</span>! <span class="past-ref">DSE 2018, 2024</span>.',
+      q_zh: '假設為一塊會聚透鏡繪製 <span class="kw">v 對線性放大率 m</span> 的關係線圖，所得直線的<span class="kw">斜率為 12 cm</span>，該直線的<span class="kw">縱軸截距</span>是多少？',
+      a_zh: '根據 <span class="kw">v = f&middot;m + f</span>，直線的<span class="kw">斜率</span>與<span class="kw">縱軸截距</span>均等於<span class="kw">焦距 f = 12 cm</span>！ <span class="past-ref">DSE 2018, 2024</span>。'
+    },
+    {
+      q_en: 'What if you plot <span class="kw">image distance v against object distance u</span> for a real image formed by a <span class="kw">converging lens</span>? At what coordinates does the curve intersect the line <span class="kw">v = u</span>?',
+      a_en: 'It intersects <span class="kw">v = u</span> at <span class="kw">(2f, 2f)</span>, where <span class="kw">magnification m = 1</span>, with <span class="kw">asymptotes at u = f and v = f</span> <span class="past-ref">CEE 2003; DSE 2015</span>.',
+      q_zh: '假設為<span class="kw">會聚透鏡</span>所成的實像繪製<span class="kw">像距 v 對物距 u</span> 的關係曲線，該曲線與直線 <span class="kw">v = u</span> 相交於哪一點？',
+      a_zh: '曲線與直線 <span class="kw">v = u</span> 相交於 <span class="kw">(2f, 2f)</span>，該點對應<span class="kw">放大率 m = 1</span>，而曲線的<span class="kw">漸近線為 u = f 及 v = f</span> <span class="past-ref">CEE 2003; DSE 2015</span>。'
+    }
+  ];
+
+  function renderDrill() {
+    const qTxt = lang === 'en' ? drills[drillIdx].q_en : drills[drillIdx].q_zh;
+    const aTxt = lang === 'en' ? drills[drillIdx].a_en : drills[drillIdx].a_zh;
+    document.getElementById('drill_q').innerHTML = 'Q' + (drillIdx + 1) + ': ' + qTxt;
+    const ans = document.getElementById('drill_a');
+    ans.style.display = 'none';
+    ans.innerHTML = aTxt;
+  }
+
+  function init() {
+    document.getElementById('lang_toggle_btn').addEventListener('click', function() {
+      lang = (lang === 'en') ? 'zh' : 'en';
+      applyStaticLang();
+      updateT1(); updateT2(); updateT3(); updateT4(); updateT5();
+      const wasShown = document.getElementById('drill_a').style.display === 'block';
+      renderDrill();
+      if (wasShown) document.getElementById('drill_a').style.display = 'block';
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        const target = btn.getAttribute('data-tab');
+        document.querySelectorAll('.topic-panel').forEach(function(p) { p.classList.remove('active'); });
+        document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+        document.getElementById(target).classList.add('active');
+        btn.classList.add('active');
+      });
+    });
+
+    ['t1_mode', 't1_u', 't1_ang'].forEach(function(id) {
+      document.getElementById(id).addEventListener('input', updateT1);
+      document.getElementById(id).addEventListener('change', updateT1);
+    });
+    ['t2_type', 't2_f', 't2_u'].forEach(function(id) {
+      document.getElementById(id).addEventListener('input', updateT2);
+      document.getElementById(id).addEventListener('change', updateT2);
+    });
+    ['t3_f', 't3_u', 't3_block'].forEach(function(id) {
+      document.getElementById(id).addEventListener('input', updateT3);
+      document.getElementById(id).addEventListener('change', updateT3);
+    });
+    ['t4_mode', 't4_f', 't4_u'].forEach(function(id) {
+      document.getElementById(id).addEventListener('input', updateT4);
+      document.getElementById(id).addEventListener('change', updateT4);
+    });
+    ['t5_graph', 't5_f', 't5_u'].forEach(function(id) {
+      document.getElementById(id).addEventListener('input', updateT5);
+      document.getElementById(id).addEventListener('change', updateT5);
+    });
+
+    document.getElementById('drill_btn_show').addEventListener('click', function() {
+      document.getElementById('drill_a').style.display = 'block';
+    });
+    document.getElementById('drill_btn_next').addEventListener('click', function() {
+      drillIdx = (drillIdx + 1) % drills.length;
+      renderDrill();
+    });
+
+    applyStaticLang();
+    updateT1(); updateT2(); updateT3(); updateT4(); updateT5(); renderDrill();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
